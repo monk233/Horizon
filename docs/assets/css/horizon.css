@@ -680,12 +680,12 @@ body.sidebar-collapsed .site-body {
 }
 
 /* --- Issue Meta & Overview --- */
+.issue-content > blockquote:first-child {
+  display: none;
+}
+
 .issue-meta-note {
-  margin: 0 0 24px;
-  padding: 0;
-  border: 0;
-  font-size: 14px;
-  color: var(--muted);
+  display: none;
 }
 
 .overview-section {
@@ -820,18 +820,20 @@ body.sidebar-collapsed .site-body {
 }
 
 .news-item__title a:first-child {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .news-item__title a:first-child:hover {
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Lead summary callout card */
 blockquote.lead-callout,
 .main-content blockquote {
-  margin: 14px 0 16px;
-  padding: 13px 18px;
+  margin: 14px 0 18px;
+  padding: 14px 18px;
   background: var(--bg-raised);
   border: 1px solid var(--line-strong);
   border-radius: 20px;
@@ -858,82 +860,95 @@ body.concise-mode .news-body {
   margin: 10px 0;
 }
 
-.source-line {
-  font-size: 13px;
+.discussion-note {
   color: var(--muted);
-  margin: 8px 0 12px;
 }
 
-/* --- Related Links (details -> monospace URL list) --- */
-.main-content details {
-  margin: 14px 0 8px;
-  border: 0;
-  padding: 0;
-}
-
-.main-content details summary {
-  cursor: pointer;
-  font-size: 13.5px;
+.discussion-label {
+  color: var(--text);
   font-weight: 600;
+}
+
+/* --- Cover / Embedded Media Card --- */
+.news-media {
+  margin: 18px 0 14px;
+  padding: 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.news-media img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  cursor: zoom-in;
+  transition: transform 0.18s ease;
+}
+
+.news-media img:hover {
+  transform: scale(1.006);
+}
+
+.hz-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 14, 12, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 2000;
+  cursor: zoom-out;
+  backdrop-filter: blur(4px);
+}
+
+.hz-lightbox img {
+  max-width: min(1100px, 94vw);
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  background: var(--bg-raised);
+}
+
+/* --- Related Links (Image-2 style) --- */
+.event-related-links {
+  margin: 18px 0 6px;
+}
+
+.related-links-label {
+  font-size: 14px;
   color: var(--muted);
-  padding: 2px 0;
-  list-style: none;
+  margin: 0 0 6px;
 }
 
-.main-content details summary::-webkit-details-marker {
-  display: none;
-}
-
-.main-content details summary::before {
-  content: "相关链接 · ";
-  color: var(--muted);
-}
-
-.main-content details[open] summary::after {
-  content: " ↑";
-  font-weight: 400;
-}
-
-.main-content details:not([open]) summary::after {
-  content: " ↓";
-  font-weight: 400;
-}
-
-.main-content details > ul {
-  margin: 6px 0 0;
+.event-related-links ul {
+  margin: 0;
   padding-left: 18px;
 }
 
-.main-content details > ul li {
+.event-related-links li {
   margin: 4px 0;
-  font-size: 13px;
+  font-size: 13.5px;
+  line-height: 1.6;
   word-break: break-all;
 }
 
-.main-content details > ul a {
+.event-related-links a {
   font-family: var(--code-font);
   color: var(--accent);
 }
 
-/* --- Tag Pills --- */
+/* Hide legacy score pills, source lines, and tag lines */
+.score-pill,
+.source-line,
 .tag-line {
-  margin: 12px 0 4px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.tag-line strong {
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.tag-line code {
-  background: var(--soft);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 1px 8px;
-  font-size: 11.5px;
+  display: none !important;
 }
 
 .item-divider {

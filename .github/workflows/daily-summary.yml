@@ -55,11 +55,11 @@ jobs:
 
       - name: Save digest history for history_search
         if: always()
+        continue-on-error: true
         uses: actions/cache/save@v4
         with:
           path: data/summaries
           key: horizon-summaries-${{ github.run_id }}
-          continue-on-error: true
 
       - name: Set current date as environment variable
         run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV

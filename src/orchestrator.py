@@ -6,10 +6,12 @@ from functools import cached_property
 from pathlib import Path
 from typing import List, Optional
 
+import httpx
 from rich.console import Console
 
 from .cli.icons import get_icons
 from .cli.summary import RunSummary
+from .common.media import resolve_item_images
 from .models import Config, ContentItem
 from .storage.manager import StorageManager
 from .services.publisher import DigestPublisher
@@ -116,6 +118,9 @@ class HorizonOrchestrator:
                     f"Enrichment failed for all {len(selected.items)} selected items: "
                     + ", ".join(enrichment.failed_ids)
                 )
+
+            async with httpx.AsyncClient(follow_redirects=True) as media_client:
+                await resolve_item_images(selected.items, media_client)
 
             published = await self.publisher.publish(
                 selected.items,
