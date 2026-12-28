@@ -1,4 +1,4 @@
-# Popular Gaming (热门游戏)
+# Popular Gaming (游戏情报)
 
 Use this profile for popular PC, console, and standout indie video game news: major announcements, releases, playable demos, updates/DLC, trailers, game design interviews, Steam/Nintendo/PlayStation/Xbox highlights, and notable gaming community events.
 

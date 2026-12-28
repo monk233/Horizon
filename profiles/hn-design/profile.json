@@ -2,7 +2,7 @@
   "id": "hn-design",
   "name": "HN Curiosities & Design",
   "display_names": {
-    "zh": "HN 趣事与设计"
+    "zh": "极客设计"
   },
   "match": "match.md",
   "analysis": "analysis.md",

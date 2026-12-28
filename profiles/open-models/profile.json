@@ -2,7 +2,7 @@
   "id": "open-models",
   "name": "Open & Chinese Models",
   "display_names": {
-    "zh": "开源与国产模型"
+    "zh": "开源生态"
   },
   "match": "match.md",
   "analysis": "analysis.md",

@@ -2,7 +2,7 @@
   "id": "gaming",
   "name": "Popular Gaming",
   "display_names": {
-    "zh": "热门游戏"
+    "zh": "游戏情报"
   },
   "match": "match.md",
   "analysis": "analysis.md",

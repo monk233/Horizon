@@ -1,4 +1,4 @@
-# HN Curiosities & Design (HN 趣事与设计)
+# HN Curiosities & Design (极客设计)
 
 Use this profile for Hacker News interesting stories, clever hacks, indie side projects, retro or curious tech stories, thoughtful technical/product essays, UI/UX/typography/interaction/web design inspiration, creative coding, and notable digital craft or apps.
 

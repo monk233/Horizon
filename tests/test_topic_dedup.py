@@ -20,7 +20,7 @@ from src.models import (
 )
 from src.orchestrator import HorizonOrchestrator
 from src.processing.content import render_comments
-from src.processing.deduplication import merge_content
+from src.processing.deduplication import format_topic_items, merge_content
 
 
 def make_item(
@@ -332,3 +332,29 @@ def test_account_failure_stops_dedup_instead_of_continuing_pipeline(monkeypatch)
     orchestrator = make_orchestrator()
     with pytest.raises(AIProviderUnavailableError):
         asyncio.run(orchestrator.merge_topic_duplicates([make_item("one", 9), make_item("two", 8)], log=False))
+
+
+def test_score_tie_prefers_standalone_article_over_daily_roundup(monkeypatch) -> None:
+    roundup = make_item("juya", 8.0, content="roundup summary")
+    roundup.title = "2026-12-28"
+    roundup.url = "https://daily.juya.uk/issues/2026-12-28/"
+
+    aihot = make_item("aihot", 8.0, content="aihot summary")
+    aihot.title = "OpenAI 宣称证明强 BSD 猜想"
+    aihot.url = "https://aihot.news/daily/2026-12-28"
+
+    standalone = make_item("decoder", 8.0, content="full primary article")
+    standalone.title = "OpenAI says its AI solved the strong BSD conjecture"
+    standalone.url = "https://the-decoder.com/openai-bsd-conjecture/"
+
+    result = run_dedup(monkeypatch, [roundup, aihot, standalone], {"duplicates": [[0, 1, 2]]})
+
+    assert [item.id for item in result] == ["decoder"]
+
+
+def test_format_topic_items_includes_source_host() -> None:
+    item = make_item("story", 8.0)
+    item.url = "https://the-decoder.com/openai-bsd-conjecture/"
+    formatted = format_topic_items([item])
+
+    assert "Source: the-decoder.com" in formatted

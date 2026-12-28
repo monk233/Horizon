@@ -1,4 +1,4 @@
-# Frontier AI & Buzz (前沿模型与热点)
+# Frontier AI & Buzz (前沿模型)
 
 Use this profile for news and buzz around closed-source frontier AI models and AI labs: OpenAI (ChatGPT, Codex, Sora), Anthropic (Claude, Claude Code), Google (Gemini, DeepMind), xAI (Grok), official launches, model updates, pricing/quota changes, outages, X/community hot topics and memes (e.g., ChatGPT quota resets, Claude quirks/incidents, founder teasers), leaked benchmarks, beta feature teardowns, and major AI industry events.
 

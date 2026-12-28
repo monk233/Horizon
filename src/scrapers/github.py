@@ -12,6 +12,22 @@ from bs4 import BeautifulSoup
 from .base import BaseScraper, FetchResult
 from ..models import ContentItem, SourceType, GitHubSourceConfig
 
+_PRERELEASE_TAG_RE = re.compile(
+    r"(?:^|[._-])(alpha|beta|rc|nightly|canary|dev|pre)(?:[._\-\d]|$)",
+    re.IGNORECASE,
+)
+
+
+def _first_summary_line(body: Optional[str], limit: int = 120) -> str:
+    if not body:
+        return ""
+    for line in body.splitlines():
+        cleaned = line.strip()
+        if cleaned:
+            return cleaned[:limit] + ("..." if len(cleaned) > limit else "")
+    return ""
+
+
 class GitHubScraper(BaseScraper):
     """Scraper for GitHub events and releases."""
 
@@ -275,7 +291,7 @@ class GitHubScraper(BaseScraper):
         """
         owner, repo = source.owner, source.repo
         url = f"{self.base_url}/repos/{owner}/{repo}/releases"
-        items = []
+        matched: list[tuple[datetime, dict]] = []
 
         response = await self.client.get(url, headers=self._get_headers(), follow_redirects=True)
         response.raise_for_status()
@@ -285,26 +301,68 @@ class GitHubScraper(BaseScraper):
             # Authenticated listings can include drafts without a publication date.
             if release.get("draft") or not release.get("published_at"):
                 continue
+            tag_name = str(release.get("tag_name") or "")
+            if release.get("prerelease") or _PRERELEASE_TAG_RE.search(tag_name):
+                continue
             published_at = datetime.fromisoformat(
                 release["published_at"].replace("Z", "+00:00")
             )
             if published_at < since:
                 continue
-            items.append(ContentItem(
-                id=self._generate_id("github", "release", str(release["id"])),
+            matched.append((published_at, release))
+
+        if not matched:
+            return []
+
+        matched.sort(key=lambda pair: pair[0], reverse=True)
+        latest_at, latest = matched[0]
+        if len(matched) == 1:
+            return [
+                ContentItem(
+                    id=self._generate_id("github", "release", str(latest["id"])),
+                    source_type=SourceType.GITHUB,
+                    title=f"{owner}/{repo} released {latest['tag_name']}",
+                    url=latest["html_url"],
+                    content=latest.get("body", ""),
+                    author=latest["author"]["login"],
+                    published_at=latest_at,
+                    profile=source.profile,
+                    metadata={
+                        "repo": f"{owner}/{repo}",
+                        "tag": latest["tag_name"],
+                        "prerelease": False,
+                        "category": source.category,
+                    },
+                )
+            ]
+
+        extra_lines = []
+        for _, rel in matched[1:]:
+            first_line = _first_summary_line(rel.get("body"))
+            if first_line:
+                extra_lines.append(f"- {rel['tag_name']}: {first_line}")
+            else:
+                extra_lines.append(f"- {rel['tag_name']}")
+        base_body = (latest.get("body") or "").strip()
+        summary_block = "Other releases in this window:\n" + "\n".join(extra_lines)
+        consolidated_body = f"{base_body}\n\n{summary_block}" if base_body else summary_block
+
+        return [
+            ContentItem(
+                id=self._generate_id("github", "release", str(latest["id"])),
                 source_type=SourceType.GITHUB,
-                title=f"{owner}/{repo} released {release['tag_name']}",
-                url=release["html_url"],
-                content=release.get("body", ""),
-                author=release["author"]["login"],
-                published_at=published_at,
+                title=f"{owner}/{repo} released {latest['tag_name']} (+{len(matched) - 1} more)",
+                url=latest["html_url"],
+                content=consolidated_body,
+                author=latest["author"]["login"],
+                published_at=latest_at,
                 profile=source.profile,
                 metadata={
                     "repo": f"{owner}/{repo}",
-                    "tag": release["tag_name"],
-                    "prerelease": release.get("prerelease", False),
+                    "tag": latest["tag_name"],
+                    "prerelease": False,
+                    "consolidated_releases": len(matched),
                     "category": source.category,
                 },
-            ))
-
-        return items
+            )
+        ]

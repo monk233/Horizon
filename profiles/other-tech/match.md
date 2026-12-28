@@ -1,4 +1,4 @@
-# Other Highlights (其他热点)
+# Other Highlights (科技纵览)
 
 Use this profile as the fallback for noteworthy tech, hardware, security, internet culture, or cross-disciplinary stories that do not cleanly fit `frontier-ai`, `open-models`, `hn-design`, or `gaming`.
 

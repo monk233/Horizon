@@ -1,4 +1,4 @@
-# Open & Chinese Models (开源与国产模型)
+# Open & Chinese Models (开源生态)
 
 Use this profile for open-weight / open-source AI models and Chinese frontier models: DeepSeek, Kimi (Moonshot), Qwen (通义千问), GLM (智谱), MiniMax, Hunyuan (腾讯混元), Llama, Mistral, Hugging Face / GitHub open model launches, weights, technical reports, benchmarks, community buzz around these labs, and local/inference ecosystem tools (vLLM, SGLang, llama.cpp, Ollama, transformers, coding CLIs/frameworks).
 

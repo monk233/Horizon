@@ -435,35 +435,35 @@
     ],
     "category_groups": {
       "frontier_ai": {
-        "name": "前沿模型与热点",
+        "name": "前沿模型",
         "limit": 15,
         "categories": [
           "frontier-ai"
         ]
       },
       "open_models": {
-        "name": "开源与国产模型",
+        "name": "开源生态",
         "limit": 15,
         "categories": [
           "open-models"
         ]
       },
       "hn_design": {
-        "name": "HN 趣事与设计",
+        "name": "极客设计",
         "limit": 15,
         "categories": [
           "hn-design"
         ]
       },
       "gaming": {
-        "name": "热门游戏",
+        "name": "游戏情报",
         "limit": 15,
         "categories": [
           "gaming"
         ]
       },
       "other_tech": {
-        "name": "其他热点",
+        "name": "科技纵览",
         "limit": 15,
         "categories": [
           "other-tech"

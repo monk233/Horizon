@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from collections.abc import Callable
+import re
 from urllib.parse import unquote_plus, urlsplit
 
 from rich.markup import escape
@@ -113,6 +114,26 @@ def merge_cross_source_duplicates(items: list[ContentItem]) -> list[ContentItem]
     return merged
 
 
+_DATE_ONLY_TITLE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_ROUNDUP_HOSTS = frozenset({"daily.juya.uk"})
+
+
+def _is_daily_roundup(item: ContentItem) -> bool:
+    """Detect daily roundup/digest entries so standalone articles win score ties."""
+    parsed = urlsplit(str(item.url))
+    host = (parsed.hostname or "").lower()
+    path = parsed.path.lower()
+    if host in _ROUNDUP_HOSTS:
+        return True
+    if host == "aihot.news" and path.startswith("/daily"):
+        return True
+    if "/issues/" in path or "/daily/" in path:
+        return True
+    if _DATE_ONLY_TITLE_RE.fullmatch(item.title.strip()):
+        return True
+    return False
+
+
 def format_topic_items(items: list[ContentItem]) -> str:
     """Number prompt entries in the order used to interpret the AI response."""
     lines = []
@@ -120,7 +141,13 @@ def format_topic_items(items: list[ContentItem]) -> str:
         analysis = item.processing.analysis if item.processing else None
         tags = ", ".join(analysis.tags) if analysis and analysis.tags else "—"
         summary = analysis.summary if analysis else "—"
-        lines.append(f"[{i}] {item.title}\n    Tags: {tags}\n    Summary: {summary}")
+        source = (urlsplit(str(item.url)).hostname or "—").lower()
+        lines.append(
+            f"[{i}] {item.title}\n"
+            f"    Source: {source}\n"
+            f"    Tags: {tags}\n"
+            f"    Summary: {summary}"
+        )
     return "\n\n".join(lines)
 
 
@@ -166,7 +193,10 @@ def merge_topic_groups(
     """Merge into the highest-scored item in place; ties keep the earlier item."""
     dropped: set[int] = set()
     for members in _topic_clusters(groups, len(items)):
-        primary_idx = max(members, key=lambda idx: score_of(items[idx], float("-inf")))
+        primary_idx = max(
+            members,
+            key=lambda idx: (score_of(items[idx], float("-inf")), not _is_daily_roundup(items[idx])),
+        )
         primary = items[primary_idx]
         for dup_idx in members:
             if dup_idx == primary_idx:
