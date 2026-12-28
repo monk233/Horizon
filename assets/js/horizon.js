@@ -208,12 +208,27 @@
     return fig;
   }
 
+  function extractItemAnchor(el) {
+    if (!el) return null;
+    if (el.tagName === 'A' && el.id) return el.id;
+    if (
+      el.tagName === 'P' &&
+      !el.textContent.trim() &&
+      el.children.length === 1 &&
+      el.firstElementChild.tagName === 'A' &&
+      el.firstElementChild.id
+    ) {
+      return el.firstElementChild.id;
+    }
+    return null;
+  }
+
   /* --- Transform Horizon Markdown Issue DOM into Editorial Briefing --- */
   function enhanceIssuePage() {
     var root = document.querySelector('.issue-content');
     if (!root) return;
 
-    var scoreRe = /\s*⭐️\s*(\d+(?:\.\d+)?)\/10/g;
+    var scoreRe = /\s*⭐\ufe0f?\s*\d+(?:\.\d+)?\/10/g;
 
     // 1. Remove screening count blockquote (e.g. "从 51 条内容中筛选出 12 条重要资讯。")
     var firstQuote = root.querySelector(':scope > blockquote');
@@ -284,19 +299,23 @@
 
       var cursor = h2.nextElementSibling;
       while (cursor && cursor.tagName !== 'H2') {
-        if (cursor.tagName === 'A' && cursor.id && cursor.nextElementSibling && cursor.nextElementSibling.tagName === 'H3') {
-          var anchorEl = cursor;
-          var h3 = cursor.nextElementSibling;
+        var anchorId = extractItemAnchor(cursor);
+        var isWrappedItem = Boolean(anchorId && cursor.nextElementSibling && cursor.nextElementSibling.tagName === 'H3');
+        var isDirectH3 = cursor.tagName === 'H3';
+        if (isWrappedItem || isDirectH3) {
+          var anchorEl = isWrappedItem ? cursor : null;
+          var h3 = isWrappedItem ? cursor.nextElementSibling : cursor;
+          var resolvedId = anchorId || h3.id || ('item-' + (sIdx + 1) + '-' + Math.random().toString(36).slice(2, 6));
           var section = document.createElement('section');
           section.className = 'news-item';
-          section.id = anchorEl.id;
+          section.id = resolvedId;
 
           var headLink = h3.querySelector('a');
           var itemUrl = headLink ? headLink.getAttribute('href') : '';
           h3.innerHTML = h3.innerHTML.replace(scoreRe, '');
           h3.className = 'news-item__title';
 
-          var num = anchorToNum[anchorEl.id];
+          var num = anchorToNum[resolvedId];
           if (num) {
             itemUrlByNum[num] = itemUrl;
             var badge = document.createElement('a');
@@ -313,7 +332,13 @@
           // Collect siblings belonging to this item until next anchor/h2/h3/hr
           var children = [];
           var next = h3.nextElementSibling;
-          while (next && next.tagName !== 'H2' && next.tagName !== 'H3' && next.tagName !== 'HR' && !(next.tagName === 'A' && next.id && next.nextElementSibling && next.nextElementSibling.tagName === 'H3')) {
+          while (
+            next &&
+            next.tagName !== 'H2' &&
+            next.tagName !== 'H3' &&
+            next.tagName !== 'HR' &&
+            !(extractItemAnchor(next) && next.nextElementSibling && next.nextElementSibling.tagName === 'H3')
+          ) {
             children.push(next);
             next = next.nextElementSibling;
           }
@@ -445,8 +470,9 @@
             section.appendChild(linksWrap);
           }
 
-          h2.parentNode.insertBefore(section, anchorEl);
-          anchorEl.remove();
+          var insertTarget = anchorEl || h3;
+          h2.parentNode.insertBefore(section, insertTarget);
+          if (anchorEl) anchorEl.remove();
 
           if (next && next.tagName === 'HR') {
             next.classList.add('item-divider');
