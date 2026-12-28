@@ -410,10 +410,16 @@ class DailySummarizer:
                     block_content = _pangu(block_content)
                 lines.extend(["", f"{block_lead(block_title, language)} {block_content}"])
 
-        image_url = _safe_url(meta.get("image_url"))
-        if image_url:
-            alt_text = title.replace("[", "").replace("]", "")
-            lines.extend(["", f"![{alt_text}]({image_url})"])
+        raw_images = meta.get("image_urls")
+        if not isinstance(raw_images, list):
+            raw_images = [meta.get("image_url")] if meta.get("image_url") else []
+        seen_imgs = set()
+        alt_text = title.replace("[", "").replace("]", "")
+        for raw_img in raw_images[:5]:
+            image_url = _safe_url(raw_img)
+            if image_url and image_url not in seen_imgs:
+                seen_imgs.add(image_url)
+                lines.extend(["", f"![{alt_text}]({image_url})"])
 
         sources = artifact.sources if artifact else []
         if sources:

@@ -146,10 +146,11 @@ class TelegramScraper(BaseScraper):
                 break
 
         metadata = {"msg_url": msg_url, "channel": channel, "category": cfg.category}
-        media_el = msg_el.select_one(
+        image_urls: list[str] = []
+        seen_imgs: set[str] = set()
+        for media_el in msg_el.select(
             "a.tgme_widget_message_photo_wrap[style], div.tgme_widget_message_video_thumb[style]"
-        )
-        if media_el:
+        ):
             style = str(media_el.get("style", ""))
             img_match = re.search(
                 r"""background-image\s*:\s*url\(\s*['"]?(https?://[^'")\s]+)['"]?\s*\)""",
@@ -157,7 +158,15 @@ class TelegramScraper(BaseScraper):
                 re.IGNORECASE,
             )
             if img_match:
-                metadata["image_url"] = img_match.group(1)
+                img_url = img_match.group(1)
+                if img_url not in seen_imgs:
+                    seen_imgs.add(img_url)
+                    image_urls.append(img_url)
+            if len(image_urls) >= 5:
+                break
+        if image_urls:
+            metadata["image_urls"] = image_urls
+            metadata["image_url"] = image_urls[0]
 
         return ContentItem(
             id=self._generate_id("telegram", channel, msg_id),

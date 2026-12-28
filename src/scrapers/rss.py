@@ -244,6 +244,10 @@ class RSSScraper(BaseScraper):
                     "category": source.category,
                     "tags": [tag.term for tag in entry.get("tags", [])],
                 }
+                entry_images = self._extract_images(entry, item_url)
+                if entry_images:
+                    metadata["image_urls"] = entry_images
+                    metadata["image_url"] = entry_images[0]
                 if link_missing:
                     # The URL is the feed's, not the entry's: equal URLs must not
                     # make cross-source deduplication merge different entries.
@@ -337,3 +341,53 @@ class RSSScraper(BaseScraper):
             key=len,
             default="",
         )
+
+    @staticmethod
+    def _extract_images(entry: dict, base_url: str, limit: int = 5) -> List[str]:
+        """Extract up to ``limit`` content image URLs from an RSS/Atom entry."""
+        from bs4 import BeautifulSoup
+        from ..common.media import _clean_image_url
+
+        found: List[str] = []
+        seen = set()
+
+        def add(raw: object) -> None:
+            if not raw or len(found) >= limit:
+                return
+            url = _clean_image_url(str(raw), base_url)
+            if url and url not in seen:
+                seen.add(url)
+                found.append(url)
+
+        for key in ("media_content", "media_thumbnail"):
+            media_list = entry.get(key)
+            if isinstance(media_list, (list, tuple)):
+                for m in media_list:
+                    if isinstance(m, dict):
+                        mtype = str(m.get("type") or "").lower()
+                        if key == "media_content" and mtype and not mtype.startswith("image/"):
+                            continue
+                        add(m.get("url"))
+
+        enclosures = entry.get("enclosures")
+        if isinstance(enclosures, (list, tuple)):
+            for enc in enclosures:
+                if isinstance(enc, dict) and str(enc.get("type") or "").lower().startswith("image/"):
+                    add(enc.get("href") or enc.get("url"))
+
+        html_blobs: List[str] = []
+        for part in entry.get("content", []) or []:
+            if isinstance(part, dict) and isinstance(part.get("value"), str):
+                html_blobs.append(part["value"])
+        if isinstance(entry.get("summary"), str):
+            html_blobs.append(entry["summary"])
+        for blob in html_blobs:
+            if "<img" not in blob.lower():
+                continue
+            soup = BeautifulSoup(blob, "html.parser")
+            for img in soup.find_all("img"):
+                add(img.get("src") or img.get("data-src"))
+            if len(found) >= limit:
+                break
+
+        return found
