@@ -3,8 +3,10 @@
 import asyncio
 import os
 import re
+import uuid
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 import httpx
 import aiohttp
 from openai import (
@@ -389,6 +391,11 @@ class OpenAIClient(_OpenAIChatClient):
         base_url = self._resolve_base_url(config)
         if base_url:
             kwargs["base_url"] = base_url
+            if urlparse(base_url).hostname == "opencode.ai":
+                kwargs["default_headers"] = {
+                    "x-opencode-session": f"ses_horizon_{uuid.uuid4().hex}",
+                    "User-Agent": "Horizon/2.0.0",
+                }
         super().__init__(config, AsyncOpenAI(**kwargs))
 
     @classmethod

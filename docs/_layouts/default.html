@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'zh-CN' }}" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.date %}{{ site.title }} {{ page.date | date: "%Y-%m-%d" }}{% elsif page.title and page.title != "Home" %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('horizon-theme') || 'warm';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+  {% include head-custom.html %}
+</head>
+{% assign zh_posts = site.posts | where: "lang", "zh" %}
+{% if zh_posts.size > 0 %}
+  {% assign nav_posts = zh_posts %}
+{% else %}
+  {% assign nav_posts = site.posts %}
+{% endif %}
+{% assign latest_post = nav_posts | first %}
+{% assign is_issue = false %}
+{% if page.date %}
+  {% assign is_issue = true %}
+{% endif %}
+<body class="{% if is_issue %}is-issue{% else %}is-page{% endif %}" data-current-date="{% if is_issue %}{{ page.date | date: '%Y-%m-%d' }}{% endif %}">
+  <div class="reading-progress" id="hz-progress" aria-hidden="true"></div>
+
+  <!-- Mobile sticky top bar -->
+  <header class="site-header" aria-label="顶部导航">
+    <button type="button" class="icon-btn" id="hz-mobile-menu" aria-label="打开菜单" aria-expanded="false" aria-controls="hz-sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="site-header__title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {% if is_issue %}
+    <button type="button" class="icon-btn" id="hz-mobile-toc" aria-label="目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+    </button>
+    {% else %}
+    <span class="header-spacer" aria-hidden="true"></span>
+    {% endif %}
+  </header>
+
+  <div class="sidebar-backdrop" id="hz-backdrop" aria-hidden="true"></div>
+
+  <!-- Left fixed sidebar -->
+  <aside class="site-navigation" id="hz-sidebar" aria-label="主导航">
+    <div class="sidebar-top">
+      <a class="sidebar-brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark" aria-hidden="true">🌅</span>
+        <span class="sidebar-label brand-name">{{ site.title }}</span>
+      </a>
+      <button type="button" class="icon-btn sidebar-collapse-btn" id="hz-collapse" aria-label="收起或展开侧栏" title="收起或展开侧栏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-links">
+      <a class="nav-item{% if is_issue and latest_post and page.url == latest_post.url %} active{% endif %}" href="{% if latest_post %}{{ latest_post.url | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span class="sidebar-label">今日</span>
+      </a>
+      <a class="nav-item{% if page.url == '/archive/' %} active{% endif %}" href="{{ '/archive/' | relative_url }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+        <span class="sidebar-label">归档</span>
+      </a>
+      <a class="nav-item{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
+        <span class="sidebar-label">首页</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-calendar-wrap sidebar-label">
+      <div class="hz-calendar" id="hz-calendar" aria-label="按日期浏览"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a class="nav-item" href="{{ '/feed-zh.xml' | relative_url }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        <span class="sidebar-label">订阅 RSS</span>
+      </a>
+      <div class="theme-switcher-wrap">
+        <button type="button" class="nav-item nav-btn" id="hz-theme-btn" aria-haspopup="true" aria-expanded="false" aria-controls="hz-theme-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <span class="sidebar-label">主题</span>
+        </button>
+        <div class="theme-popover" id="hz-theme-menu" role="menu" hidden>
+          <button type="button" role="menuitemradio" data-theme-value="warm"><span class="swatch swatch-warm"></span>暖白</button>
+          <button type="button" role="menuitemradio" data-theme-value="notion"><span class="swatch swatch-notion"></span>Notion</button>
+          <button type="button" role="menuitemradio" data-theme-value="dark"><span class="swatch swatch-dark"></span>深色</button>
+          <button type="button" role="menuitemradio" data-theme-value="auto"><span class="swatch swatch-auto"></span>跟随系统</button>
+        </div>
+      </div>
+      <a class="nav-item" href="https://github.com/monk233/Horizon" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span class="sidebar-label">GitHub</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main reading pane -->
+  <div class="site-body">
+    {% if is_issue %}
+    <div class="page-actions" aria-label="阅读工具">
+      <button type="button" class="action-pill" id="hz-toc-toggle" aria-label="显示或隐藏目录" title="目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+      </button>
+      <button type="button" class="action-pill" id="hz-concise-toggle" aria-pressed="false" aria-label="切换简洁模式" title="简洁模式（折叠正文详情）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h9"/></svg>
+      </button>
+    </div>
+
+    <div class="layout layout--toc" id="hz-layout">
+      <main class="content">
+        <div class="title-row">
+          <h1 class="issue-title">{{ site.title }} {{ page.date | date: "%Y-%m-%d" }}</h1>
+          <div class="title-nav">
+            {% if page.previous %}
+            <a class="circle-nav" href="{{ page.previous.url | relative_url }}" title="上一期 · {{ page.previous.date | date: '%Y-%m-%d' }}" aria-label="上一期">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            {% endif %}
+            {% if page.next %}
+            <a class="circle-nav" href="{{ page.next.url | relative_url }}" title="下一期 · {{ page.next.date | date: '%Y-%m-%d' }}" aria-label="下一期">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <article class="main-content issue-content">
+          {{ content }}
+        </article>
+
+        <div class="issue-end-bar">
+          <span class="ai-note">提示：内容由 AI 辅助整理生成，可能存在幻觉或误差，请以原始链接为准。</span>
+          <div class="end-nav-btns">
+            {% if page.previous %}
+            <a class="circle-nav circle-nav--sm" href="{{ page.previous.url | relative_url }}" title="上一期 · {{ page.previous.date | date: '%Y-%m-%d' }}" aria-label="上一期">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            {% endif %}
+            {% if page.next %}
+            <a class="circle-nav circle-nav--sm" href="{{ page.next.url | relative_url }}" title="下一期 · {{ page.next.date | date: '%Y-%m-%d' }}" aria-label="下一期">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <footer class="site-disclaimer">
+          <span>{{ site.title }} · 基于开源项目 <a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener noreferrer">Horizon</a> 自动构建发布</span>
+        </footer>
+      </main>
+
+      <aside class="toc-rail" id="hz-toc-rail" aria-label="本页目录">
+        <div class="toc-rail__inner">
+          <div class="toc-rail__header">
+            <span>目录</span>
+            <button type="button" class="toc-close-btn" id="hz-toc-close" aria-label="关闭目录">×</button>
+          </div>
+          <nav class="toc-rail__nav" id="hz-toc-list"></nav>
+        </div>
+      </aside>
+    </div>
+    {% else %}
+    <div class="layout">
+      <main class="content main-content">
+        {{ content }}
+        <footer class="site-disclaimer">
+          <span>{{ site.title }} · 基于开源项目 <a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener noreferrer">Horizon</a> 自动构建发布</span>
+        </footer>
+      </main>
+    </div>
+    {% endif %}
+  </div>
+
+  <script id="horizon-posts-data" type="application/json">
+    [{% for p in nav_posts %}{"date":"{{ p.date | date: '%Y-%m-%d' }}","url":{{ p.url | relative_url | jsonify }},"title":{{ p.title | jsonify }},"lang":{{ p.lang | default: 'zh' | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+  </script>
+</body>
+</html>

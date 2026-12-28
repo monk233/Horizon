@@ -1,6 +1,6 @@
 theme: jekyll-theme-cayman
-title: Horizon Daily
-description: AI-curated daily digest of tech and research news
+title: Horizon 每日速递
+description: AI 驱动的每日科技与开发生态速递
 baseurl: "/Horizon" # the subpath of your site, e.g. /blog
 url: "https://monk233.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 

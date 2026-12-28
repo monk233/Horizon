@@ -1,9 +1,19 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-chat",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
+    "models": [
+      {
+        "provider": "openai",
+        "model": "deepseek-v4.1-flash",
+        "base_url": "https://opencode.ai/inference/go/openai/v1",
+        "api_key_env": "OPENCODE_API_KEY"
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "base_url": "https://api.deepseek.com",
+        "api_key_env": "DEEPSEEK_API_KEY"
+      }
+    ],
     "temperature": 0.3,
     "max_tokens": 8192,
     "throttle_sec": 0,
@@ -15,15 +25,27 @@
   },
   "processing": {
     "profiles_dir": "profiles",
-    "default_profile": "tech-news",
+    "default_profile": "other-news",
     "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
+      "dev-ecosystem": {
+        "threshold": 6.5,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
+      "tech-insights": {
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
+      "industry-news": {
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
+      "rumors-previews": {
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
+      "other-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
       }
     }
   },
@@ -48,14 +70,23 @@
         "since": "daily",
         "enabled": true,
         "category": "github-trending",
-        "profile": "tech-news"
+        "profile": [
+          "dev-ecosystem",
+          "tech-insights"
+        ]
       },
       {
         "type": "user_events",
         "username": "karpathy",
         "enabled": true,
         "category": "ai-ml",
-        "profile": "tech-news"
+        "profile": [
+          "dev-ecosystem",
+          "tech-insights",
+          "industry-news",
+          "rumors-previews",
+          "other-news"
+        ]
       },
       {
         "type": "repo_releases",
@@ -63,7 +94,7 @@
         "repo": "vllm",
         "enabled": true,
         "category": "llm-inference",
-        "profile": "tech-news"
+        "profile": "dev-ecosystem"
       },
       {
         "type": "repo_releases",
@@ -71,7 +102,7 @@
         "repo": "uv",
         "enabled": true,
         "category": "oss",
-        "profile": "tech-news"
+        "profile": "dev-ecosystem"
       },
       {
         "type": "repo_releases",
@@ -79,7 +110,7 @@
         "repo": "rust",
         "enabled": true,
         "category": "oss",
-        "profile": "tech-news"
+        "profile": "dev-ecosystem"
       }
     ],
     "hackernews": {
@@ -87,82 +118,156 @@
       "fetch_top_stories": 30,
       "min_score": 120,
       "category": "tech-industry",
-      "profile": "tech-news"
+      "profile": [
+        "dev-ecosystem",
+        "tech-insights",
+        "industry-news",
+        "rumors-previews",
+        "other-news"
+      ]
     },
     "rss": [
+      {
+        "name": "Google DeepMind Blog",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "content_extractor": "trafilatura",
+        "profile": [
+          "tech-insights",
+          "industry-news",
+          "dev-ecosystem"
+        ]
+      },
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": [
+          "industry-news",
+          "dev-ecosystem",
+          "tech-insights"
+        ]
+      },
+      {
+        "name": "TestingCatalog",
+        "url": "https://www.testingcatalog.com/rss/",
+        "enabled": true,
+        "category": "ai-previews",
+        "profile": [
+          "rumors-previews",
+          "industry-news",
+          "dev-ecosystem"
+        ]
+      },
       {
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
-        "profile": "tech-news"
+        "profile": [
+          "dev-ecosystem",
+          "tech-insights",
+          "industry-news"
+        ]
       },
       {
         "name": "vLLM Blog",
         "url": "https://vllm.ai/blog/rss.xml",
         "enabled": true,
         "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "content_extractor": "trafilatura",
+        "profile": [
+          "dev-ecosystem",
+          "tech-insights"
+        ]
       },
       {
-        "name": "AIHOT 日报",
-        "url": "https://aihot.news/feed/daily.xml",
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "enabled": true,
         "category": "ai-news",
-        "profile": "tech-news"
+        "profile": [
+          "industry-news",
+          "rumors-previews",
+          "other-news"
+        ]
       },
       {
-        "name": "量子位",
-        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+        "name": "MIT Technology Review AI",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
         "enabled": true,
-        "category": "ai-news",
-        "profile": "tech-news"
+        "category": "ai-insights",
+        "profile": [
+          "tech-insights",
+          "industry-news"
+        ]
       },
       {
         "name": "Sean Goedecke",
         "url": "https://www.seangoedecke.com/rss.xml",
         "enabled": true,
         "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "content_extractor": "trafilatura",
+        "profile": "tech-insights"
       },
       {
         "name": "Semianalysis",
         "url": "https://newsletter.semianalysis.com/feed",
         "enabled": true,
         "category": "semiconductors",
-        "profile": "tech-news"
+        "profile": [
+          "tech-insights",
+          "industry-news"
+        ]
+      },
+      {
+        "name": "AIHOT 日报",
+        "url": "https://aihot.news/feed/daily.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": [
+          "dev-ecosystem",
+          "tech-insights",
+          "industry-news",
+          "rumors-previews",
+          "other-news"
+        ]
+      },
+      {
+        "name": "量子位",
+        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": [
+          "dev-ecosystem",
+          "tech-insights",
+          "industry-news",
+          "rumors-previews",
+          "other-news"
+        ]
       },
       {
         "name": "Krebs on Security",
         "url": "https://krebsonsecurity.com/feed/",
         "enabled": true,
         "category": "security",
-        "profile": "tech-news",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "Schneier on Security",
-        "url": "https://www.schneier.com/feed/atom/",
-        "enabled": true,
-        "category": "security",
-        "profile": "tech-news"
+        "content_extractor": "trafilatura",
+        "profile": [
+          "industry-news",
+          "tech-insights"
+        ]
       },
       {
         "name": "LWN.net",
         "url": "https://lwn.net/headlines/rss",
         "enabled": true,
         "category": "linux-kernel",
-        "profile": "tech-news"
-      },
-      {
-        "name": "Brendan Gregg",
-        "url": "https://www.brendangregg.com/blog/rss.xml",
-        "enabled": true,
-        "category": "systems",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "profile": [
+          "dev-ecosystem",
+          "tech-insights"
+        ]
       }
     ],
     "reddit": {
@@ -179,8 +284,37 @@
           "enabled": true,
           "fetch_limit": 20,
           "category": "tech-industry",
-          "profile": "tech-news"
+          "profile": [
+            "dev-ecosystem",
+            "tech-insights",
+            "industry-news",
+            "rumors-previews",
+            "other-news"
+          ]
         }
+      ]
+    },
+    "twitter": {
+      "enabled": false,
+      "mode": "apify",
+      "users": [
+        "gdb",
+        "thsottiaux",
+        "OfficialLoganK",
+        "addyosmani",
+        "karpathy",
+        "sama",
+        "elonmusk"
+      ],
+      "keywords": [],
+      "fetch_limit": 10,
+      "category": "x-primary",
+      "profile": [
+        "dev-ecosystem",
+        "tech-insights",
+        "industry-news",
+        "rumors-previews",
+        "other-news"
       ]
     }
   },
@@ -188,51 +322,54 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 20,
+    "max_items": 15,
+    "group_by": "profile",
     "profile_order": [
-      "tech-news",
-      "tech-blog"
+      "dev-ecosystem",
+      "tech-insights",
+      "industry-news",
+      "rumors-previews",
+      "other-news"
     ],
     "category_groups": {
-      "ai": {
-        "name": "AI 与大模型前沿",
-        "limit": 5,
+      "dev_ecosystem": {
+        "name": "开发生态",
+        "limit": 4,
         "categories": [
-          "ai-ml",
-          "ai-tools",
-          "ai-news",
-          "llm-inference"
+          "dev-ecosystem"
         ]
       },
-      "se_oss": {
-        "name": "软件工程与开源生态",
-        "limit": 5,
+      "tech_insights": {
+        "name": "技术与洞察",
+        "limit": 4,
         "categories": [
-          "software-engineering",
-          "github-trending",
-          "oss"
+          "tech-insights"
         ]
       },
-      "tech_industry": {
-        "name": "科技行业与产品动态",
-        "limit": 5,
+      "industry_news": {
+        "name": "行业动态",
+        "limit": 4,
         "categories": [
-          "tech-industry",
-          "semiconductors"
+          "industry-news"
         ]
       },
-      "sec_infra": {
-        "name": "网络安全与基础设施",
-        "limit": 5,
+      "rumors_previews": {
+        "name": "前瞻与传闻",
+        "limit": 3,
         "categories": [
-          "security",
-          "linux-kernel",
-          "systems"
+          "rumors-previews"
+        ]
+      },
+      "other_news": {
+        "name": "其他",
+        "limit": 2,
+        "categories": [
+          "other-news"
         ]
       }
     },
-    "default_group": "other",
-    "default_group_limit": 3
+    "default_group": "uncategorized",
+    "default_group_limit": 2
   },
   "webhook": {
     "enabled": false
