@@ -1,0 +1,77 @@
+name: Daily Horizon Summary
+
+on:
+  schedule:
+    # GitHub scheduled workflows use UTC. 00:00 UTC = 08:00 Asia/Shanghai;
+    # scheduled GitHub Actions runs may experience brief queue delays.
+    - cron: '0 0 * * *'
+  workflow_dispatch:      # Allow manual trigger
+
+concurrency:
+  group: horizon-daily-summary
+  cancel-in-progress: false
+
+jobs:
+  daily-summary:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Needed to publish to gh-pages
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Restore digest history for history_search
+        uses: actions/cache/restore@v4
+        with:
+          path: data/summaries
+          key: horizon-summaries-${{ github.run_id }}
+          restore-keys: |
+            horizon-summaries-
+
+      - name: Prepare GitHub Actions config
+        run: cp data/config.github.json data/config.json
+
+      - name: Run Horizon
+        env:
+          # Map repository secrets to environment variables expected by data/config.github.json
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run horizon --hours 24
+
+      - name: Save digest history for history_search
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/summaries
+          key: horizon-summaries-${{ github.run_id }}
+          continue-on-error: true
+
+      - name: Set current date as environment variable
+        run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
+
+      - name: Prepare monthly language indexes
+        run: bash scripts/pages-language-index.sh --include-published
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          keep_files: true  # Keep existing summaries on gh-pages branch
+          commit_message: "📝 Daily Summary: ${{ env.DATE }}"
+          publish_branch: gh-pages
+          enable_jekyll: true
