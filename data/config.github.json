@@ -20,31 +20,31 @@
     "languages": [
       "zh"
     ],
-    "analysis_concurrency": 4,
-    "enrichment_concurrency": 4
+    "analysis_concurrency": 6,
+    "enrichment_concurrency": 6
   },
   "processing": {
     "profiles_dir": "profiles",
-    "default_profile": "other-news",
+    "default_profile": "other-tech",
     "profile_settings": {
-      "dev-ecosystem": {
-        "threshold": 6.5,
+      "frontier-ai": {
+        "threshold": 6.0,
         "topic_dedup": true
       },
-      "tech-insights": {
-        "threshold": 6.5,
+      "open-models": {
+        "threshold": 6.0,
         "topic_dedup": true
       },
-      "industry-news": {
-        "threshold": 6.5,
+      "hn-design": {
+        "threshold": 6.0,
         "topic_dedup": true
       },
-      "rumors-previews": {
-        "threshold": 6.5,
+      "gaming": {
+        "threshold": 6.0,
         "topic_dedup": true
       },
-      "other-news": {
-        "threshold": 7.0,
+      "other-tech": {
+        "threshold": 6.5,
         "topic_dedup": true
       }
     }
@@ -71,8 +71,10 @@
         "enabled": true,
         "category": "github-trending",
         "profile": [
-          "dev-ecosystem",
-          "tech-insights"
+          "open-models",
+          "hn-design",
+          "frontier-ai",
+          "other-tech"
         ]
       },
       {
@@ -81,11 +83,10 @@
         "enabled": true,
         "category": "ai-ml",
         "profile": [
-          "dev-ecosystem",
-          "tech-insights",
-          "industry-news",
-          "rumors-previews",
-          "other-news"
+          "frontier-ai",
+          "open-models",
+          "hn-design",
+          "other-tech"
         ]
       },
       {
@@ -93,40 +94,102 @@
         "owner": "vllm-project",
         "repo": "vllm",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "dev-ecosystem"
+        "category": "open-models",
+        "profile": "open-models"
       },
       {
         "type": "repo_releases",
-        "owner": "astral-sh",
-        "repo": "uv",
+        "owner": "sgl-project",
+        "repo": "sglang",
         "enabled": true,
-        "category": "oss",
-        "profile": "dev-ecosystem"
+        "category": "open-models",
+        "profile": "open-models"
       },
       {
         "type": "repo_releases",
-        "owner": "rust-lang",
-        "repo": "rust",
+        "owner": "ggml-org",
+        "repo": "llama.cpp",
         "enabled": true,
-        "category": "oss",
-        "profile": "dev-ecosystem"
+        "category": "open-models",
+        "profile": "open-models"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ollama",
+        "repo": "ollama",
+        "enabled": true,
+        "category": "open-models",
+        "profile": "open-models"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "huggingface",
+        "repo": "transformers",
+        "enabled": true,
+        "category": "open-models",
+        "profile": "open-models"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "claude-code",
+        "enabled": true,
+        "category": "frontier-ai",
+        "profile": "frontier-ai"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "codex",
+        "enabled": true,
+        "category": "frontier-ai",
+        "profile": "frontier-ai"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "google-gemini",
+        "repo": "gemini-cli",
+        "enabled": true,
+        "category": "frontier-ai",
+        "profile": "frontier-ai"
       }
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 120,
-      "category": "tech-industry",
+      "fetch_top_stories": 40,
+      "min_score": 100,
+      "category": "hackernews",
       "profile": [
-        "dev-ecosystem",
-        "tech-insights",
-        "industry-news",
-        "rumors-previews",
-        "other-news"
+        "hn-design",
+        "frontier-ai",
+        "open-models",
+        "gaming",
+        "other-tech"
+      ]
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "(OpenAI OR ChatGPT OR Claude OR Anthropic OR Gemini OR DeepSeek OR Qwen OR Kimi OR MiniMax)",
+      "language": "en",
+      "country": "US",
+      "max_results": 25,
+      "category": "ai-models",
+      "profile": [
+        "frontier-ai",
+        "open-models"
       ]
     },
     "rss": [
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": [
+          "frontier-ai",
+          "open-models"
+        ]
+      },
       {
         "name": "Google DeepMind Blog",
         "url": "https://deepmind.google/blog/rss.xml",
@@ -134,20 +197,18 @@
         "category": "ai-labs",
         "content_extractor": "trafilatura",
         "profile": [
-          "tech-insights",
-          "industry-news",
-          "dev-ecosystem"
+          "frontier-ai",
+          "open-models"
         ]
       },
       {
-        "name": "OpenAI News",
-        "url": "https://openai.com/news/rss.xml",
+        "name": "Google AI Blog",
+        "url": "https://blog.google/technology/ai/rss/",
         "enabled": true,
         "category": "ai-labs",
         "profile": [
-          "industry-news",
-          "dev-ecosystem",
-          "tech-insights"
+          "frontier-ai",
+          "open-models"
         ]
       },
       {
@@ -156,10 +217,24 @@
         "enabled": true,
         "category": "ai-previews",
         "profile": [
-          "rumors-previews",
-          "industry-news",
-          "dev-ecosystem"
+          "frontier-ai",
+          "open-models"
         ]
+      },
+      {
+        "name": "Qwen Blog",
+        "url": "https://qwenlm.github.io/blog/index.xml",
+        "enabled": true,
+        "category": "open-models",
+        "profile": "open-models"
+      },
+      {
+        "name": "vLLM Blog",
+        "url": "https://vllm.ai/blog/rss.xml",
+        "enabled": true,
+        "category": "open-models",
+        "content_extractor": "trafilatura",
+        "profile": "open-models"
       },
       {
         "name": "Simon Willison",
@@ -167,59 +242,9 @@
         "enabled": true,
         "category": "ai-tools",
         "profile": [
-          "dev-ecosystem",
-          "tech-insights",
-          "industry-news"
-        ]
-      },
-      {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
-        "enabled": true,
-        "category": "llm-inference",
-        "content_extractor": "trafilatura",
-        "profile": [
-          "dev-ecosystem",
-          "tech-insights"
-        ]
-      },
-      {
-        "name": "TechCrunch AI",
-        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "enabled": true,
-        "category": "ai-news",
-        "profile": [
-          "industry-news",
-          "rumors-previews",
-          "other-news"
-        ]
-      },
-      {
-        "name": "MIT Technology Review AI",
-        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-        "enabled": true,
-        "category": "ai-insights",
-        "profile": [
-          "tech-insights",
-          "industry-news"
-        ]
-      },
-      {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
-        "enabled": true,
-        "category": "software-engineering",
-        "content_extractor": "trafilatura",
-        "profile": "tech-insights"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": [
-          "tech-insights",
-          "industry-news"
+          "frontier-ai",
+          "open-models",
+          "hn-design"
         ]
       },
       {
@@ -228,11 +253,9 @@
         "enabled": true,
         "category": "ai-news",
         "profile": [
-          "dev-ecosystem",
-          "tech-insights",
-          "industry-news",
-          "rumors-previews",
-          "other-news"
+          "frontier-ai",
+          "open-models",
+          "other-tech"
         ]
       },
       {
@@ -241,33 +264,102 @@
         "enabled": true,
         "category": "ai-news",
         "profile": [
-          "dev-ecosystem",
-          "tech-insights",
-          "industry-news",
-          "rumors-previews",
-          "other-news"
+          "frontier-ai",
+          "open-models",
+          "other-tech"
         ]
       },
       {
-        "name": "Krebs on Security",
-        "url": "https://krebsonsecurity.com/feed/",
+        "name": "橘鸦 AI 早报",
+        "url": "https://daily.juya.uk/rss.xml",
         "enabled": true,
-        "category": "security",
+        "category": "ai-news",
         "content_extractor": "trafilatura",
         "profile": [
-          "industry-news",
-          "tech-insights"
+          "frontier-ai",
+          "open-models"
         ]
       },
       {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/rss",
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "enabled": true,
-        "category": "linux-kernel",
+        "category": "ai-news",
         "profile": [
-          "dev-ecosystem",
-          "tech-insights"
+          "frontier-ai",
+          "open-models",
+          "other-tech"
         ]
+      },
+      {
+        "name": "Hacker Newsletter",
+        "url": "https://buttondown.com/hacker-newsletter/rss",
+        "enabled": true,
+        "category": "hn-design",
+        "profile": [
+          "hn-design",
+          "other-tech"
+        ]
+      },
+      {
+        "name": "Sidebar.io",
+        "url": "https://sidebar.io/feed.xml",
+        "enabled": true,
+        "category": "design",
+        "profile": "hn-design"
+      },
+      {
+        "name": "Codrops",
+        "url": "https://tympanus.net/codrops/feed/",
+        "enabled": true,
+        "category": "design",
+        "profile": "hn-design"
+      },
+      {
+        "name": "Smashing Magazine",
+        "url": "https://www.smashingmagazine.com/feed/",
+        "enabled": true,
+        "category": "design",
+        "profile": "hn-design"
+      },
+      {
+        "name": "少数派",
+        "url": "https://sspai.com/feed",
+        "enabled": true,
+        "category": "tech-lifestyle",
+        "profile": [
+          "hn-design",
+          "gaming",
+          "other-tech"
+        ]
+      },
+      {
+        "name": "机核 GCORES",
+        "url": "https://www.gcores.com/rss",
+        "enabled": true,
+        "category": "gaming",
+        "profile": "gaming"
+      },
+      {
+        "name": "游研社",
+        "url": "https://www.yystv.cn/rss/feed",
+        "enabled": true,
+        "category": "gaming",
+        "profile": "gaming"
+      },
+      {
+        "name": "IGN",
+        "url": "https://feeds.feedburner.com/ign/all",
+        "enabled": true,
+        "category": "gaming",
+        "profile": "gaming"
+      },
+      {
+        "name": "Gematsu",
+        "url": "https://www.gematsu.com/feed",
+        "enabled": true,
+        "category": "gaming",
+        "profile": "gaming"
       }
     ],
     "reddit": {
@@ -285,11 +377,11 @@
           "fetch_limit": 20,
           "category": "tech-industry",
           "profile": [
-            "dev-ecosystem",
-            "tech-insights",
-            "industry-news",
-            "rumors-previews",
-            "other-news"
+            "frontier-ai",
+            "open-models",
+            "hn-design",
+            "gaming",
+            "other-tech"
           ]
         }
       ]
@@ -298,23 +390,33 @@
       "enabled": false,
       "mode": "apify",
       "users": [
-        "gdb",
+        "OpenAI",
+        "AnthropicAI",
+        "GoogleDeepMind",
+        "deepseek_ai",
+        "Alibaba_Qwen",
+        "Kimi_Moonshot",
+        "Zhipu_AI",
+        "MiniMax__AI",
         "thsottiaux",
         "OfficialLoganK",
-        "addyosmani",
         "karpathy",
         "sama",
-        "elonmusk"
+        "simonw"
       ],
-      "keywords": [],
+      "keywords": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "DeepSeek",
+        "Qwen",
+        "Kimi"
+      ],
       "fetch_limit": 10,
       "category": "x-primary",
       "profile": [
-        "dev-ecosystem",
-        "tech-insights",
-        "industry-news",
-        "rumors-previews",
-        "other-news"
+        "frontier-ai",
+        "open-models"
       ]
     }
   },
@@ -322,54 +424,54 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 15,
+    "max_items": 75,
     "group_by": "profile",
     "profile_order": [
-      "dev-ecosystem",
-      "tech-insights",
-      "industry-news",
-      "rumors-previews",
-      "other-news"
+      "frontier-ai",
+      "open-models",
+      "hn-design",
+      "gaming",
+      "other-tech"
     ],
     "category_groups": {
-      "dev_ecosystem": {
-        "name": "开发生态",
-        "limit": 4,
+      "frontier_ai": {
+        "name": "前沿模型与热点",
+        "limit": 15,
         "categories": [
-          "dev-ecosystem"
+          "frontier-ai"
         ]
       },
-      "tech_insights": {
-        "name": "技术与洞察",
-        "limit": 4,
+      "open_models": {
+        "name": "开源与国产模型",
+        "limit": 15,
         "categories": [
-          "tech-insights"
+          "open-models"
         ]
       },
-      "industry_news": {
-        "name": "行业动态",
-        "limit": 4,
+      "hn_design": {
+        "name": "HN 趣事与设计",
+        "limit": 15,
         "categories": [
-          "industry-news"
+          "hn-design"
         ]
       },
-      "rumors_previews": {
-        "name": "前瞻与传闻",
-        "limit": 3,
+      "gaming": {
+        "name": "热门游戏",
+        "limit": 15,
         "categories": [
-          "rumors-previews"
+          "gaming"
         ]
       },
-      "other_news": {
-        "name": "其他",
-        "limit": 2,
+      "other_tech": {
+        "name": "其他热点",
+        "limit": 15,
         "categories": [
-          "other-news"
+          "other-tech"
         ]
       }
     },
     "default_group": "uncategorized",
-    "default_group_limit": 2
+    "default_group_limit": 5
   },
   "webhook": {
     "enabled": false

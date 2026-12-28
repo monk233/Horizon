@@ -1,15 +1,15 @@
 {
-  "id": "tech-insights",
-  "name": "Tech & Insights",
+  "id": "other-tech",
+  "name": "Other Highlights",
   "display_names": {
-    "zh": "技术与洞察"
+    "zh": "其他热点"
   },
   "match": "match.md",
   "analysis": "analysis.md",
   "content": {
-    "analysis_max_chars": 8000,
-    "enrichment_max_chars": 16000,
-    "sampling": "head-middle-tail"
+    "analysis_max_chars": 4000,
+    "enrichment_max_chars": 10000,
+    "sampling": "prefix"
   },
   "enrichment": {
     "prompt": "enrichment.md",

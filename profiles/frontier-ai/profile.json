@@ -1,8 +1,8 @@
 {
-  "id": "dev-ecosystem",
-  "name": "Developer Ecosystem",
+  "id": "frontier-ai",
+  "name": "Frontier AI & Buzz",
   "display_names": {
-    "zh": "开发生态"
+    "zh": "前沿模型与热点"
   },
   "match": "match.md",
   "analysis": "analysis.md",

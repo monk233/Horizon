@@ -1,8 +1,8 @@
 {
-  "id": "industry-news",
-  "name": "Industry News",
+  "id": "open-models",
+  "name": "Open & Chinese Models",
   "display_names": {
-    "zh": "行业动态"
+    "zh": "开源与国产模型"
   },
   "match": "match.md",
   "analysis": "analysis.md",

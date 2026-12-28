@@ -1,8 +1,8 @@
 {
-  "id": "rumors-previews",
-  "name": "Rumors & Previews",
+  "id": "gaming",
+  "name": "Popular Gaming",
   "display_names": {
-    "zh": "前瞻与传闻"
+    "zh": "热门游戏"
   },
   "match": "match.md",
   "analysis": "analysis.md",

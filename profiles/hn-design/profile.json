@@ -1,15 +1,15 @@
 {
-  "id": "other-news",
-  "name": "Other",
+  "id": "hn-design",
+  "name": "HN Curiosities & Design",
   "display_names": {
-    "zh": "其他"
+    "zh": "HN 趣事与设计"
   },
   "match": "match.md",
   "analysis": "analysis.md",
   "content": {
-    "analysis_max_chars": 4000,
-    "enrichment_max_chars": 10000,
-    "sampling": "prefix"
+    "analysis_max_chars": 6000,
+    "enrichment_max_chars": 12000,
+    "sampling": "head-middle-tail"
   },
   "enrichment": {
     "prompt": "enrichment.md",

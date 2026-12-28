@@ -29,11 +29,11 @@ from src.models import Config
 from src.processing.profiles import ProfileRegistry
 
 ALL_5_PROFILES = [
-    "dev-ecosystem",
-    "tech-insights",
-    "industry-news",
-    "rumors-previews",
-    "other-news",
+    "frontier-ai",
+    "open-models",
+    "hn-design",
+    "gaming",
+    "other-tech",
 ]
 
 
@@ -283,7 +283,7 @@ def merge_gist_payload(
                 "repo": repo,
                 "enabled": True,
                 "category": "oss",
-                "profile": "dev-ecosystem",
+                "profile": "open-models",
             }
         )
         existing_repos.add(key)
