@@ -365,6 +365,7 @@
 
             // Remove tag lines
             if (el.tagName === 'P' && /^(Tags|标签|Теги|الوسوم|Étiquettes)\s*:/.test(text)) {
+              el.remove();
               return;
             }
 
@@ -373,6 +374,7 @@
               el.querySelectorAll('a[href]').forEach(function (a) {
                 addRelatedUrl(a.getAttribute('href'));
               });
+              el.remove();
               return;
             }
 
@@ -381,6 +383,7 @@
               el.querySelectorAll('a[href]').forEach(function (a) {
                 addRelatedUrl(a.getAttribute('href'));
               });
+              el.remove();
               return;
             }
 
@@ -394,7 +397,10 @@
                 }
                 im.remove();
               });
-              if (!el.textContent.trim()) return;
+              if (!el.textContent.trim()) {
+                el.remove();
+                return;
+              }
             }
 
             // First paragraph -> rounded white lead callout card
