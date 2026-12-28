@@ -271,6 +271,8 @@
     gallery.appendChild(controls);
 
     var currentIndex = 0;
+    var isProgrammatic = false;
+    var progTimer = null;
 
     function getSlides() {
       return Array.from(row.querySelectorAll('.img-slide'));
@@ -299,10 +301,19 @@
       if (!slides.length) return;
       var clamped = Math.max(0, Math.min(slides.length - 1, index));
       currentIndex = clamped;
-      var target = slides[clamped];
-      var left = target.offsetLeft - (row.clientWidth - target.offsetWidth) / 2;
-      row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
       updateState();
+
+      var target = slides[clamped];
+      var rowRect = row.getBoundingClientRect();
+      var slideRect = target.getBoundingClientRect();
+      var rawLeft = row.scrollLeft + (slideRect.left - rowRect.left) - (rowRect.width - slideRect.width) / 2;
+      var maxLeft = Math.max(0, row.scrollWidth - row.clientWidth);
+      var targetLeft = Math.max(0, Math.min(maxLeft, rawLeft));
+
+      isProgrammatic = true;
+      if (progTimer) clearTimeout(progTimer);
+      progTimer = setTimeout(function () { isProgrammatic = false; }, 650);
+      row.scrollTo({ left: targetLeft, behavior: 'smooth' });
     }
 
     imageList.forEach(function (src) {
@@ -337,18 +348,31 @@
       scrollToSlide(currentIndex + 1);
     });
 
+    if ('onscrollend' in row) {
+      row.addEventListener('scrollend', function () {
+        if (isProgrammatic) {
+          if (progTimer) clearTimeout(progTimer);
+          progTimer = setTimeout(function () { isProgrammatic = false; }, 80);
+        }
+      });
+    }
+
     var scrollTimer = null;
     row.addEventListener('scroll', function () {
+      if (isProgrammatic) return;
       if (scrollTimer) clearTimeout(scrollTimer);
       scrollTimer = setTimeout(function () {
+        if (isProgrammatic) return;
         var slides = getSlides();
         if (!slides.length) return;
-        var center = row.scrollLeft + row.clientWidth / 2;
+        var rowRect = row.getBoundingClientRect();
+        var rowCenter = rowRect.left + rowRect.width / 2;
         var bestIdx = 0;
         var bestDist = Infinity;
         slides.forEach(function (s, i) {
-          var sCenter = s.offsetLeft + s.offsetWidth / 2;
-          var d = Math.abs(sCenter - center);
+          var sRect = s.getBoundingClientRect();
+          var sCenter = sRect.left + sRect.width / 2;
+          var d = Math.abs(sCenter - rowCenter);
           if (d < bestDist) {
             bestDist = d;
             bestIdx = i;
@@ -358,7 +382,7 @@
           currentIndex = bestIdx;
           updateState();
         }
-      }, 60);
+      }, 120);
     }, { passive: true });
 
     updateState();
@@ -784,17 +808,22 @@
     }
 
     if (conciseBtn) {
-      try {
-        if (localStorage.getItem('horizon-concise') === '1') {
-          document.body.classList.add('concise-mode');
-          conciseBtn.setAttribute('aria-pressed', 'true');
-        }
-      } catch (e) {}
+      // Always start with full article body visible; clear any stale persisted toggle.
+      try { localStorage.removeItem('horizon-concise'); } catch (e) {}
+      document.body.classList.remove('concise-mode');
+      conciseBtn.setAttribute('aria-pressed', 'false');
+
+      function updateConciseLabel(active) {
+        var labelEl = conciseBtn.querySelector('.action-pill__text');
+        if (labelEl) labelEl.textContent = active ? '全文' : '简洁';
+        conciseBtn.setAttribute('title', active ? '展开正文详情' : '简洁模式（仅看导语）');
+      }
+      updateConciseLabel(false);
 
       conciseBtn.addEventListener('click', function () {
         var active = document.body.classList.toggle('concise-mode');
         conciseBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        try { localStorage.setItem('horizon-concise', active ? '1' : '0'); } catch (e) {}
+        updateConciseLabel(active);
       });
     }
   }

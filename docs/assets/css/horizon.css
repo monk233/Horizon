@@ -629,6 +629,18 @@ body.sidebar-collapsed .site-body {
   color: #fff;
 }
 
+.action-pill--labeled {
+  width: auto;
+  padding: 0 12px;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.action-pill__text {
+  line-height: 1;
+}
+
 .action-pill svg {
   width: 16px;
   height: 16px;
@@ -881,6 +893,7 @@ body.concise-mode .news-body {
 }
 
 .img-row {
+  position: relative;
   display: flex;
   gap: 14px;
   overflow-x: auto;
@@ -890,7 +903,12 @@ body.concise-mode .news-body {
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 18px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.img-row::-webkit-scrollbar {
+  display: none;
 }
 
 .img-slide {

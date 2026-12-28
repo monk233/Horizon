@@ -41,11 +41,12 @@ _GITHUB_RESERVED = frozenset({
 })
 _SKIP_IMAGE_RE = re.compile(
     r"(shields\.io|trendshift\.io|hellogithub\.com|star-history|badgen\.net|"
-    r"badge|avatar|avatars\.githubusercontent|gravatar|emoji|favicon|"
+    r"contrib\.rocks|badge|avatar|avatars\.githubusercontent|gravatar|emoji|favicon|"
     r"\.ico(\?|$)|\.svg(\?|$)|1x1|spacer|pixel\.gif|doubleclick|tracking|"
     r"button|sponsor|donate|ko-fi|buymeacoffee|patreon|contributors\.svg|"
     r"opencollective\.com|komarev\.com|github-readme-stats|streak-stats|"
-    r"vercel\.app/api|[-_/]logo([-_.]|$))",
+    r"vercel\.app/api|wechat|weixin|qrcode|qr[-_./]|group[-_.]qr|logomark|"
+    r"[-_/]?logo([-_.]|\.(?:png|jpe?g|webp))(\?|$))",
     re.IGNORECASE,
 )
 
@@ -124,18 +125,57 @@ def _is_too_small(img_tag) -> bool:
     return False
 
 
+def _canonical_image_key(url: str) -> str:
+    """Collapse resize/format/thumbnail variants of the same image."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    path = parsed.path
+
+    # Google CDN resize params like =w528-h297-n-nu-rw-lo vs =w1200-h630-n-nu-rw
+    if host.endswith(("googleusercontent.com", "ggpht.com")):
+        path = re.sub(r"=w\d+.*$", "", path)
+        return f"{host}{path}"
+
+    # Hugo processed variants like hero_hu_d742049834cbf8a0.jpg vs hero_hu_b2195226353ee6f4.webp
+    path = re.sub(r"_hu_[0-9a-f]+\.[a-z0-9]+$", "_hu", path, flags=re.IGNORECASE)
+
+    # Thumbnail prefix like /t-nvidia-euv-capacity-share.png vs /nvidia-euv-capacity-share.png
+    slash = path.rfind("/")
+    dirname = path[: slash + 1] if slash >= 0 else ""
+    basename = path[slash + 1 :] if slash >= 0 else path
+    if basename.startswith("t-") and len(basename) > 4:
+        basename = basename[2:]
+    return f"{host}{dirname}{basename}"
+
+
+def _image_quality_score(url: str) -> tuple[int, int, int]:
+    """Prefer higher-resolution, non-thumbnail, lossless/standard image variants."""
+    parsed = urlparse(url)
+    w_match = re.search(r"=w(\d+)", parsed.path)
+    width_hint = int(w_match.group(1)) if w_match else 0
+
+    basename = parsed.path.rsplit("/", 1)[-1]
+    not_thumb = 0 if basename.startswith("t-") else 1
+    not_low = 0 if parsed.path.endswith("-lo") else 1
+    fmt_pref = 2 if re.search(r"\.(png|jpe?g)(\?|$)", url, re.IGNORECASE) else (1 if re.search(r"\.webp(\?|$)", url, re.IGNORECASE) else 0)
+    return (width_hint, not_thumb + not_low, fmt_pref)
+
+
 def _merge_urls(existing: Iterable[str], candidates: Iterable[str], *, limit: int = 5) -> List[str]:
-    seen = set()
-    merged: List[str] = []
+    best_by_key: dict[str, tuple[str, tuple[int, int, int]]] = {}
+    order: List[str] = []
     for raw in (*existing, *candidates):
         safe = _clean_image_url(raw, "")
-        if not safe or safe in seen:
+        if not safe:
             continue
-        seen.add(safe)
-        merged.append(safe)
-        if len(merged) >= limit:
-            break
-    return merged
+        key = _canonical_image_key(safe)
+        score = _image_quality_score(safe)
+        if key not in best_by_key:
+            best_by_key[key] = (safe, score)
+            order.append(key)
+        elif score > best_by_key[key][1]:
+            best_by_key[key] = (safe, score)
+    return [best_by_key[k][0] for k in order[:limit]]
 
 
 def _extract_meta_images(soup: BeautifulSoup, base_url: str) -> List[str]:
