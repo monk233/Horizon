@@ -156,6 +156,58 @@
     render();
   }
 
+  function githubOgCard(url) {
+    if (!url) return null;
+    var m = url.match(/^https?:\/\/(?:www\.)?github\.com\/([^\/?#]+)\/([^\/?#]+)/i);
+    if (!m) return null;
+    var reserved = /^(trending|topics|explore|search|settings|orgs|users|features|marketplace|collections|events|sponsors|notifications|pulls|issues|about|pricing|enterprise|login|join)$/i;
+    if (reserved.test(m[1])) return null;
+    var repo = m[2].replace(/\.git$/i, '');
+    return 'https://opengraph.githubassets.com/1/' + encodeURIComponent(m[1]) + '/' + encodeURIComponent(repo);
+  }
+
+  function openLightbox(src, alt) {
+    var existing = document.querySelector('.hz-lightbox');
+    if (existing) existing.remove();
+    var overlay = document.createElement('div');
+    overlay.className = 'hz-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML = '<img src="" alt="">';
+    var img = overlay.querySelector('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.referrerPolicy = 'no-referrer';
+    function close() {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(ev) {
+      if (ev.key === 'Escape') close();
+    }
+    overlay.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+  }
+
+  function makeMediaFigure(src, alt) {
+    var fig = document.createElement('figure');
+    fig.className = 'news-media';
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.addEventListener('error', function () {
+      fig.remove();
+    });
+    img.addEventListener('click', function () {
+      openLightbox(img.src, img.alt);
+    });
+    fig.appendChild(img);
+    return fig;
+  }
+
   /* --- Transform Horizon Markdown Issue DOM into Editorial Briefing --- */
   function enhanceIssuePage() {
     var root = document.querySelector('.issue-content');
@@ -163,10 +215,14 @@
 
     var scoreRe = /\s*⭐️\s*(\d+(?:\.\d+)?)\/10/g;
 
-    // 1. Style intro summary blockquote
+    // 1. Remove screening count blockquote (e.g. "从 51 条内容中筛选出 12 条重要资讯。")
     var firstQuote = root.querySelector(':scope > blockquote');
-    if (firstQuote) {
-      firstQuote.classList.add('issue-meta-note');
+    if (firstQuote && /从\s*\d+\s*条内容中筛选出|From\s+\d+\s+items|已分析\s*\d+\s*条|Analyzed\s+\d+\s+items/i.test(firstQuote.textContent)) {
+      var afterQuote = firstQuote.nextElementSibling;
+      firstQuote.remove();
+      if (afterQuote && afterQuote.tagName === 'HR') {
+        afterQuote.remove();
+      }
     }
 
     // 2. Transform Horizon's initial TOC (<p><strong>Category</strong></p> + <ol>...</ol>) into "概览"
@@ -237,9 +293,6 @@
 
           var headLink = h3.querySelector('a');
           var itemUrl = headLink ? headLink.getAttribute('href') : '';
-          var rawScore = null;
-          var scoreMatch = h3.innerHTML.match(/⭐️\s*(\d+(?:\.\d+)?)\/10/);
-          if (scoreMatch) rawScore = scoreMatch[1];
           h3.innerHTML = h3.innerHTML.replace(scoreRe, '');
           h3.className = 'news-item__title';
 
@@ -252,12 +305,6 @@
             badge.textContent = '#' + num;
             badge.title = '返回概览';
             h3.appendChild(badge);
-          }
-          if (rawScore) {
-            var sp = document.createElement('span');
-            sp.className = 'score-pill';
-            sp.textContent = rawScore;
-            h3.appendChild(sp);
           }
 
           var titleText = headLink ? headLink.textContent.trim() : h3.textContent.trim();
@@ -274,12 +321,59 @@
           section.appendChild(h3);
 
           var leadPromoted = false;
+          var firstDetailSeen = false;
           var bodyWrap = document.createElement('div');
           bodyWrap.className = 'news-body';
+          var mediaFigures = [];
+          var relatedUrls = [];
+          var seenUrls = {};
+
+          function addRelatedUrl(u) {
+            if (!u || !/^https?:\/\//i.test(u) || seenUrls[u]) return;
+            seenUrls[u] = true;
+            relatedUrls.push(u);
+          }
+          addRelatedUrl(itemUrl);
 
           children.forEach(function (el) {
             var text = el.textContent.trim();
-            if (el.tagName === 'P' && !leadPromoted && !/^(Tags|标签|rss|reddit|github|hackernews|hn|telegram|twitter|openbb|gdelt|google_news|bluesky)\s*·/i.test(text) && !/^「/.test(text)) {
+
+            // Remove tag lines
+            if (el.tagName === 'P' && /^(Tags|标签|Теги|الوسوم|Étiquettes)\s*:/.test(text)) {
+              return;
+            }
+
+            // Extract discussion link from source line, then drop source line
+            if (el.tagName === 'P' && /^(rss|reddit|github|hackernews|hn|telegram|twitter|openbb|ossinsight|gdelt|google_news|bluesky)\s*·/i.test(text)) {
+              el.querySelectorAll('a[href]').forEach(function (a) {
+                addRelatedUrl(a.getAttribute('href'));
+              });
+              return;
+            }
+
+            // Extract links from collapsible references, then drop <details>
+            if (el.tagName === 'DETAILS') {
+              el.querySelectorAll('a[href]').forEach(function (a) {
+                addRelatedUrl(a.getAttribute('href'));
+              });
+              return;
+            }
+
+            // Extract standalone or inline images into styled media figures
+            if (el.tagName === 'P' && el.querySelector('img')) {
+              var imgs = Array.from(el.querySelectorAll('img'));
+              imgs.forEach(function (im) {
+                var src = im.getAttribute('src');
+                if (src && /^https?:\/\//i.test(src)) {
+                  mediaFigures.push(makeMediaFigure(src, im.getAttribute('alt') || titleText));
+                }
+                im.remove();
+              });
+              if (!el.textContent.trim()) return;
+            }
+
+            // First paragraph -> rounded white lead callout card
+            if (el.tagName === 'P' && !leadPromoted && !/^「/.test(text)) {
               var bq = document.createElement('blockquote');
               bq.className = 'lead-callout';
               bq.appendChild(el);
@@ -287,26 +381,68 @@
               leadPromoted = true;
               return;
             }
-            if (el.tagName === 'P' && /^(Tags|标签|Теги|الوسوم|Étiquettes)\s*:/.test(text)) {
-              el.classList.add('tag-line');
-              bodyWrap.appendChild(el);
-              return;
+
+            // Clean Horizon block prefixes like **「详情」** / **「社区讨论」**
+            if (el.tagName === 'P') {
+              var leadStrongEl = el.firstElementChild;
+              if (leadStrongEl && leadStrongEl.tagName === 'STRONG' && /^「[^」]+」$/.test(leadStrongEl.textContent.trim())) {
+                var label = leadStrongEl.textContent.trim().slice(1, -1);
+                if (/社区讨论|Discussion/i.test(label)) {
+                  leadStrongEl.textContent = label + '：';
+                  leadStrongEl.classList.add('discussion-label');
+                  el.classList.add('discussion-note');
+                } else if (!firstDetailSeen) {
+                  leadStrongEl.remove();
+                  if (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) {
+                    el.firstChild.textContent = el.firstChild.textContent.replace(/^\s+/, '');
+                  }
+                  firstDetailSeen = true;
+                } else {
+                  leadStrongEl.textContent = label + '：';
+                }
+              }
             }
-            if (el.tagName === 'P' && /^(rss|reddit|github|hackernews|hn|telegram|twitter|openbb|ossinsight|gdelt|google_news|bluesky)\s*·/i.test(text)) {
-              el.classList.add('source-line');
-              section.appendChild(el);
-              return;
-            }
-            if (el.tagName === 'DETAILS') {
-              el.open = true;
-              bodyWrap.appendChild(el);
-              return;
-            }
+
             bodyWrap.appendChild(el);
           });
 
           if (bodyWrap.children.length) {
             section.appendChild(bodyWrap);
+          }
+
+          // Fallback GitHub OpenGraph card for legacy posts without embedded images
+          if (!mediaFigures.length) {
+            var ghCard = githubOgCard(itemUrl);
+            if (ghCard) {
+              mediaFigures.push(makeMediaFigure(ghCard, titleText));
+            }
+          }
+          mediaFigures.forEach(function (fig) {
+            section.appendChild(fig);
+          });
+
+          // Image-2 style flat monospace Related Links list
+          if (relatedUrls.length) {
+            var linksWrap = document.createElement('div');
+            linksWrap.className = 'event-related-links';
+            var linksLabel = document.createElement('div');
+            linksLabel.className = 'related-links-label';
+            linksLabel.textContent = '相关链接：';
+            linksWrap.appendChild(linksLabel);
+
+            var linksUl = document.createElement('ul');
+            relatedUrls.forEach(function (u) {
+              var li = document.createElement('li');
+              var a = document.createElement('a');
+              a.href = u;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = u;
+              li.appendChild(a);
+              linksUl.appendChild(li);
+            });
+            linksWrap.appendChild(linksUl);
+            section.appendChild(linksWrap);
           }
 
           h2.parentNode.insertBefore(section, anchorEl);
