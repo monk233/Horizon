@@ -837,11 +837,12 @@ body.sidebar-collapsed .site-body {
 /* Lead summary callout card */
 blockquote.lead-callout,
 .main-content blockquote {
-  margin: 14px 0 18px;
+  margin: 12px 0 18px;
   padding: 14px 18px;
   background: var(--bg-raised);
   border: 1px solid var(--line-strong);
-  border-radius: 20px;
+  border-radius: 18px;
+  font-size: 15.5px;
   line-height: 1.8;
   color: var(--text);
   box-shadow: var(--shadow-soft);
@@ -861,8 +862,8 @@ body.concise-mode .news-body {
 
 .news-body p {
   font-size: 15.5px;
-  line-height: 1.8;
-  margin: 10px 0;
+  line-height: 1.82;
+  margin: 12px 0;
 }
 
 .discussion-note {
@@ -874,41 +875,118 @@ body.concise-mode .news-body {
   font-weight: 600;
 }
 
-/* --- Cover / Embedded Media Card --- */
-.news-media {
+/* --- Multi-Image Carousel Gallery --- */
+.image-gallery {
   margin: 18px 0 14px;
+}
+
+.img-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
   padding: 14px;
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 18px;
+  scrollbar-width: thin;
 }
 
-.news-media img {
+.img-slide {
+  margin: 0;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-row.is-multi .img-slide {
+  flex: 0 0 88%;
+}
+
+.img-slide img {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 440px;
+  max-height: min(460px, 65dvh);
   object-fit: contain;
-  border-radius: 12px;
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
+  border-radius: 10px;
   cursor: zoom-in;
   transition: transform 0.18s ease;
 }
 
-.news-media img:hover {
-  transform: scale(1.006);
+.img-slide img:hover {
+  transform: scale(1.005);
+}
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 10px auto 0;
+  padding: 4px 8px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.gallery-controls[hidden] {
+  display: none;
+}
+
+.gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.14s ease, opacity 0.14s ease;
+}
+
+.gallery-btn:hover:not(:disabled) {
+  background: var(--pill-hover);
+}
+
+.gallery-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gallery-counter {
+  font-family: var(--code-font);
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .hz-lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(15, 14, 12, 0.82);
+  background: rgba(15, 14, 12, 0.85);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
   padding: 24px;
   z-index: 2000;
   cursor: zoom-out;
@@ -917,10 +995,45 @@ body.concise-mode .news-body {
 
 .hz-lightbox img {
   max-width: min(1100px, 94vw);
-  max-height: 90vh;
+  max-height: 82vh;
   border-radius: 12px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
   background: var(--bg-raised);
+  cursor: default;
+}
+
+.hz-lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: default;
+}
+
+.hz-lightbox__nav {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.hz-lightbox__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hz-lightbox__counter {
+  font-family: var(--code-font);
+  font-size: 13px;
+  min-width: 48px;
+  text-align: center;
 }
 
 /* --- Related Links (Image-2 style) --- */
