@@ -6,7 +6,7 @@ lang: zh
 ---
 
 {% raw %}
-> 从 133 条内容中筛选出 53 条重要资讯。
+> 从 170 条内容中筛选出 59 条重要资讯。
 
 ---
 
@@ -19,16 +19,20 @@ lang: zh
 6. [甲骨文拟借 157 亿美元购 OpenAI 芯片](#item-frontier-ai-6) ⭐️ 7.0/10
 7. [谷歌应用代码现新按钮，Gemini Live 或可实时操控安卓应用](#item-frontier-ai-7) ⭐️ 7.0/10
 8. [Anthropic 同期遭未遂黑客攻击](#item-frontier-ai-8) ⭐️ 7.0/10
+9. [Anthropic 因 Claude 桌面端扫描遭集体诉讼](#item-frontier-ai-9) ⭐️ 7.0/10
+10. [Anthropic 加大网络安全投入或放缓开发](#item-frontier-ai-10) ⭐️ 6.0/10
 
 **开源生态**
 1. [OpenBMB 发布 VoxCPM2 无分词器 TTS 模型](#item-open-models-1) ⭐️ 8.0/10
 2. [阿里发布 Qwen-Audio-4 语音模型系列](#item-open-models-2) ⭐️ 8.0/10
 3. [Qwen 发布 Qwen-Image-3.5 图像模型](#item-open-models-3) ⭐️ 8.0/10
 4. [小米发布具身模型 Xiaomi-Robotics-2](#item-open-models-4) ⭐️ 7.0/10
-5. [mattpocock 开源 .agents 编码技能集，单日涨 1,689 星](#item-open-models-5) ⭐️ 6.0/10
-6. [MinerU 单日新增 403 星登上趋势榜](#item-open-models-6) ⭐️ 6.0/10
-7. [字节拟推 Seedance 3.0](#item-open-models-7) ⭐️ 6.0/10
-8. [用 Whisper 和 Qwen 替代 Otter AI](#item-open-models-8) ⭐️ 6.0/10
+5. [4B 模型用负向视觉教师缓解视觉捷径](#item-open-models-5) ⭐️ 7.0/10
+6. [mattpocock 开源 .agents 编码技能集，单日涨 1,689 星](#item-open-models-6) ⭐️ 6.0/10
+7. [MinerU 单日新增 403 星登上趋势榜](#item-open-models-7) ⭐️ 6.0/10
+8. [字节拟推 Seedance 3.0](#item-open-models-8) ⭐️ 6.0/10
+9. [用 Whisper 和 Qwen 替代 Otter AI](#item-open-models-9) ⭐️ 6.0/10
+10. [自变量 WALL-B 落地四足电力运维机器人](#item-open-models-10) ⭐️ 6.0/10
 
 **极客设计**
 1. [impeccable：给编码代理的设计词汇](#item-hn-design-1) ⭐️ 8.0/10
@@ -63,15 +67,17 @@ lang: zh
 2. [美政府发布后量子加密后续联合声明](#item-other-tech-2) ⭐️ 8.0/10
 3. [翁家翌用 365 字节代码复现宇树转笔](#item-other-tech-3) ⭐️ 8.0/10
 4. [glibc 潜伏 26 年漏洞：改语言设置即获 root](#item-other-tech-4) ⭐️ 8.0/10
-5. [红队自主黑客 Agent Decepticon 爆红](#item-other-tech-5) ⭐️ 7.0/10
-6. [NIST 公布后量子密码迁移时间表](#item-other-tech-6) ⭐️ 7.0/10
-7. [密码学文化的“主角综合征”](#item-other-tech-7) ⭐️ 7.0/10
-8. [假日服务关停清单引发安全热议](#item-other-tech-8) ⭐️ 7.0/10
-9. [Withings 撤回封杀 GrapheneOS 决定](#item-other-tech-9) ⭐️ 7.0/10
-10. [摩尔线程发布庐山工程，打通国产算力全链条](#item-other-tech-10) ⭐️ 7.0/10
-11. [市场监管总局发布外卖补贴规范十条](#item-other-tech-11) ⭐️ 7.0/10
-12. [L2 辅助驾驶首个强制性国标明年实施](#item-other-tech-12) ⭐️ 7.0/10
-13. [希腊 1 月 1 日起禁止 15 岁以下使用社媒](#item-other-tech-13) ⭐️ 7.0/10
+5. [逾 2000 网站植入 iPhone 攻击工具](#item-other-tech-5) ⭐️ 8.0/10
+6. [红队自主黑客 Agent Decepticon 爆红](#item-other-tech-6) ⭐️ 7.0/10
+7. [NIST 公布后量子密码迁移时间表](#item-other-tech-7) ⭐️ 7.0/10
+8. [密码学文化的“主角综合征”](#item-other-tech-8) ⭐️ 7.0/10
+9. [假日服务关停清单引发安全热议](#item-other-tech-9) ⭐️ 7.0/10
+10. [Withings 撤回封杀 GrapheneOS 决定](#item-other-tech-10) ⭐️ 7.0/10
+11. [摩尔线程发布庐山工程，打通国产算力全链条](#item-other-tech-11) ⭐️ 7.0/10
+12. [市场监管总局发布外卖补贴规范十条](#item-other-tech-12) ⭐️ 7.0/10
+13. [L2 辅助驾驶首个强制性国标明年实施](#item-other-tech-13) ⭐️ 7.0/10
+14. [希腊 1 月 1 日起禁止 15 岁以下使用社媒](#item-other-tech-14) ⭐️ 7.0/10
+15. [美禁售中国关联汽车 至少至 2042 年](#item-other-tech-15) ⭐️ 7.0/10
 
 ---
 
@@ -191,6 +197,47 @@ google\_news · Reuters · 12月30日 19:59
 
 ---
 
+<a id="item-frontier-ai-9"></a>
+### [Anthropic 因 Claude 桌面端扫描遭集体诉讼](https://news.google.com/rss/articles/CBMizAFBVV95cUxQRXJYbVhUVk9COXE1NU1RdTlta1ltS2d3eXRERU9KLTE2aTBNZWw1Z2FnVjlyeWRXQklIajE2Q2RCU1J0aEE5M25oMXRhZm9OWjhUYURzQ1FBU2FkaVNTcHZrQzBVWE5HSVpQdzN4cWRaWFg4aUFadjZ2RUpwVU53dWJsUnZvZlVubjFUTXZpX1V3c19VVDFJQmxUUFk4ZkpfRzREYkNTbWFPMEczdU4xRXdqTHNldFI1andXTk16V3NmT2doTTdZZURrc2I?oc=5) ⭐️ 7.0/10
+
+Notebookcheck 报道，Anthropic 因 Claude Desktop 被指秘密扫描用户电脑而遭集体诉讼，隐私争议升级。
+
+google\_news · Notebookcheck · 12月31日 08:59
+
+**「详情」** 据此前公开记录，Anthropic 曾承认 Claude 桌面端内置设备检查模块，称相关测试已关闭，旨在识别账号农场和转售访问权限者；随后又表示已更新客户端，移除一项反欺诈测试代码。该测试覆盖不到 10% 的账户，未读取聊天内容，相关数据正在删除。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://twitter.com/addyosmani/status/2137276318526148657">2026-12-28 — Anthropic 承认 Claude 桌面端内置检查模块</a></li>
+<li><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">2026-12-29 — Claude 桌面端反欺诈测试代码已移除</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Anthropic`, `#Claude Desktop`, `#privacy lawsuit`, `#class action`, `#AI policy`
+
+---
+
+<a id="item-frontier-ai-10"></a>
+### [Anthropic 加大网络安全投入或放缓开发](https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUUxPMmR0NHczbnlCTHFJMVpBTDdsV1B1dExCMHd3MjBUVVhkU25FQXdHOFEwRURTdHJfeUxqUnFQREN1T0E4NFpwM2RRT3Z2X21NeWxUYXh3YnE0T3p0U0pZMk9ibGRzSWNPbDVTT1I2ZzY3SlFQQ0dBUjNQOHFTODNYUmRqbDFCdkVRelRKSEEteWJoNU81SFE1SUpwdk9ja0hfa0hLb2tUcC16V3pEbHNBQW1YNDJ5b19r?oc=5) ⭐️ 6.0/10
+
+Anadolu Ajansı 报道，Anthropic 计划加大网络安全投入，即便这意味着放慢 AI 开发进度。
+
+google\_news · Anadolu Ajansı · 12月31日 07:24
+
+**「详情」** 报道未披露投资规模、时间表或具体投向，只提到这家前沿实验室愿意承担开发节奏变慢的代价。此前 Horizon 摘要曾提到，Anthropic 叫停了一项引发隐私担忧的桌面扫描安全测试，显示其安全测试与隐私边界正受到更严格审视。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNY0k1SUFYZ1VfYmFJaTB2bW5oWVYzcUZIRzVFcjdxaTZmYU8tLUluckJpQTl2Z0wzUzZib1RJdFprYWI4bms1UEFQak5UQjk0TEVQa3ZqNnFaM0hVZUUzS1BNMkNDSW84eXFWeEZuODdHbjZLaHM2UExrTVVMZW5ZUXhyV2ROeTFiSndsT2RhdUVpY2paS2Y3NkVPRVN0VDJPcmJr?oc=5">2026-12-30 — Anthropic 叫停扫描用户桌面的安全测试</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Anthropic`, `#AI cybersecurity`, `#AI safety`, `#frontier labs`, `#AI policy`
+
+---
+
 ## 开源生态
 
 <a id="item-open-models-1"></a>
@@ -260,6 +307,19 @@ telegram · zaihuapd · 12月30日 11:40
 ---
 
 <a id="item-open-models-5"></a>
+### [4B 模型用负向视觉教师缓解视觉捷径](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975143&amp;idx=3&amp;sn=91ab83f2d96017c77305d9f12d840bc7) ⭐️ 7.0/10
+
+厦门大学与 Moxin Technology 提出 CV-OPD，用负向视觉教师抑制视觉捷径。仅用 6.2K 样本，就把 Qwen3.5-4B 在六项视觉评测的平均准确率提至 78.24%。
+
+rss · 量子位 · 12月31日 07:51
+
+**「细节」** 研究指出，传统 Vision-OPD 仅对齐教师输出分布，模型在关键视觉区域被遮挡后仍可能答对。CV-OPD 让正向教师看答案相关局部、负向教师看无关区域，以对比散度损失拉近正教师并推远负教师，再用差异感知门控筛选关键 Token；训练使用 8 张 A100 和 6241 条样本，仅一个 Epoch。相较 Vision-OPD，其平均准确率高 2.32 个百分点；移除 CDL 或 DAG 后分别降至 76.81%和 76.88%。遮挡实验中，CV-OPD 命中率较 Vision-OPD 下降 7.86 和 9.95 个百分点。论文、项目主页和代码已公开。
+
+**标签**: `#国产开源模型`, `#Qwen3.5-4B`, `#多模态视觉蒸馏`, `#视觉推理评测`, `#学术论文与开源代码`
+
+---
+
+<a id="item-open-models-6"></a>
 ### [mattpocock 开源 .agents 编码技能集，单日涨 1,689 星](https://github.com/mattpocock/skills) ⭐️ 6.0/10
 
 GitHub 日榜出现 mattpocock/skills，作者把自家 .agents 目录里用于真实工程的编码 Agent 技能开源，以 Shell 写成，单日新增 1,689 星。
@@ -278,7 +338,7 @@ github · mattpocock · 12月31日 01:44
 
 ---
 
-<a id="item-open-models-6"></a>
+<a id="item-open-models-7"></a>
 ### [MinerU 单日新增 403 星登上趋势榜](https://github.com/opendatalab/MinerU) ⭐️ 6.0/10
 
 开源文档解析项目 MinerU 登上 GitHub 每日趋势榜，累计星标达 89,780，单日新增 403 星。该工具可将 PDF、Office 等复杂文档转成可供 LLM 使用的 Markdown 或 JSON。
@@ -295,7 +355,7 @@ github · opendatalab · 12月31日 01:44
 
 ---
 
-<a id="item-open-models-7"></a>
+<a id="item-open-models-8"></a>
 ### [字节拟推 Seedance 3.0](https://mp.weixin.qq.com/s/RUAZOS9RDUhlirSf-TL_8w) ⭐️ 6.0/10
 
 晚点 LatePost 称，字节计划 2027 年春节前后推出参数更大、强化 Agent 功能的 Seedance 3.0；其年化收入近日回落，火山引擎称数据不实。
@@ -308,7 +368,7 @@ telegram · zaihuapd · 12月30日 09:39
 
 ---
 
-<a id="item-open-models-8"></a>
+<a id="item-open-models-9"></a>
 ### [用 Whisper 和 Qwen 替代 Otter AI](https://news.google.com/rss/articles/CBMingFBVV95cUxNRC1ac3hqVDVSUXlqTGIycnVRWmtXVFpUZmNDMXZITVByV1RuVFE3WFFZOFM3d2RqNVpKTWxuay1XM2dVWEZ3V3ZWWmFMVEEwZlUyQUJRMUxFSEd2eFhIVlV5dXgtSXRBaVJCSm1fcmctM3VNUU1TbnNqbWFTSXZIeG1mdkVPSi1KU0p1LTlVSUE3U2V1QWlJX3ZFdkRGQQ?oc=5) ⭐️ 6.0/10
 
 How-To Geek 作者称已取消 Otter AI 订阅，改用开源 Whisper 与 Qwen 做转录，并表示不再为转录付费。
@@ -325,6 +385,21 @@ google\_news · How-To Geek · 12月30日 23:00
 </details>
 
 **标签**: `#Whisper`, `#Qwen`, `#local transcription`, `#open-source tooling`, `#how-to`
+
+---
+
+<a id="item-open-models-10"></a>
+### [自变量 WALL-B 落地四足电力运维机器人](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247975143&amp;idx=1&amp;sn=898df3a94a4064d1c871911066cd9ff0) ⭐️ 6.0/10
+
+自变量机器人 12 月 30 日宣布与云深处合作，将通用具身大模型 WALL-B 用于四足电力运维机器人 Quanxta Q1，目前已在电力场景开展现场测试。
+
+rss · 量子位 · 12月31日 07:51
+
+**「详情」** 12 月 28 日，自变量更新服务平台「衍进」，首次以 MaaS 方式向行业开放具身大模型能力，机器人厂商可从预训练模型起步，围绕自身硬件与作业需求完成模型选型、适配、验证与部署。
+
+WALL-B 此前已在家庭服务机器人量子 2 号与物流分拣场景应用，此次在 Quanxta Q1 上实现开柜门、按按钮、拧旋钮等部件级精细操作，据称可直接部署于机器人上装端侧，全程无需云端。官方未公布参数规模与第三方基准成绩；明年 1 月该机器人将亮相 CES 2027。
+
+**标签**: `#具身智能`, `#WALL-B`, `#MaaS`, `#机器人`, `#国产AI`
 
 ---
 
@@ -911,6 +986,25 @@ telegram · zaihuapd · 12月30日 05:37
 ---
 
 <a id="item-other-tech-5"></a>
+### [逾 2000 网站植入 iPhone 攻击工具](https://reconx.io/research/darksword-iphone-hack-infected-websites) ⭐️ 8.0/10
+
+研究机构 ReconX 称，逾 2000 个网站被植入针对 iPhone 的攻击工具，其中 500 多个属于银行、学校、医院和公共机构。
+
+telegram · zaihuapd · 12月31日 07:55
+
+**「详情」** ReconX 称截至 12 月 30 日的扫描显示，这类工具无需点击或下载，iPhone 打开被感染的网页就可能被入侵。运行 iOS 18.4 至 18.7.2 的设备会遭 DarkSword 攻击，攻击者可读取信息、已保存密码和加密钱包。ReconX 还表示攻击者正针对 iOS 26，并曾在 26.0.0 上成功过一次。目前未见 CVE 编号、苹果回应或修复状态说明。
+
+![逾 2000 网站植入 iPhone 攻击工具](https://cdn5.telesco.pe/file/juX05JNZ59dwQhnS1pSZyQlNd46H9z56wGDSpOHQNJ7SLRDL7KxzbvvYES64OohVLYXrKeyVTq7pkEk7hk2knW8OxUFkLbK0vIJmfYU_ylCY2W4Jbp_6ZzLT7P24nFBpkieZNbmKqInBNEMVFS0ExsQM3EIxNDT7EWWqCni97M2cF1fJt3JmtMpD8DyhXCQpqfDzq-WgPORiewwugrS7Wb2QSGcL3LaDwW0r10pC_TYUXPrEFOM-qwHy2EtAOKHBX6F0aSrbGAiqPGn-G2PBoYLsvuC_BDyRDw1nvoUn-mYXO8UwAEqWgXc_8b_6EerCjXQEk_-agYhL-V_BgR1HaQ.jpg)
+
+![逾 2000 网站植入 iPhone 攻击工具](https://s3.reconx.io/reconx-storage/research/66987ccb-3de6-44b0-99c4-d1453687c17b/card/eagle-stops-darksword-and-coruna-spreading-through-iphones-xec1zya10kj1.jpg)
+
+![逾 2000 网站植入 iPhone 攻击工具](https://s3.reconx.io/reconx-storage/research/2e50e038-8152-450b-a426-c460a330a46b/evidence/kfc-finland-hacked-turkhackteam-forum-post-4g4b8k9dnwmg.png)
+
+**标签**: `#iOS security`, `#zero-click exploit`, `#web supply-chain compromise`, `#iPhone malware`, `#vulnerability research`
+
+---
+
+<a id="item-other-tech-6"></a>
 ### [红队自主黑客 Agent Decepticon 爆红](https://github.com/BitterSecurity/Decepticon) ⭐️ 7.0/10
 
 开源 Python 项目 Decepticon 主打红队自主黑客 Agent，登上 GitHub 日趋势榜，累计星标 32,159，单日新增 2,052。
@@ -925,7 +1019,7 @@ github · BitterSecurity · 12月31日 01:44
 
 ---
 
-<a id="item-other-tech-6"></a>
+<a id="item-other-tech-7"></a>
 ### [NIST 公布后量子密码迁移时间表](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 7.0/10
 
 NIST 密码算法过渡项目页面列出弃用与迁移时间表，计划在 2028 年 12 月 31 日后弃用 RSA 及 P-384 及以上椭圆曲线密码，转向后量子密码。
@@ -940,7 +1034,7 @@ hackernews · jacobedawson · 12月30日 22:47 · [社区讨论](https://news.yc
 
 ---
 
-<a id="item-other-tech-7"></a>
+<a id="item-other-tech-8"></a>
 ### [密码学文化的“主角综合征”](https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html) ⭐️ 7.0/10
 
 密码学邮件列表一篇短文提出，密码学文化患上了“主角综合征”，把极端威胁模型置于可用性与实际工程之上。
@@ -955,7 +1049,7 @@ hackernews · upofadown · 12月30日 21:55 · [社区讨论](https://news.ycomb
 
 ---
 
-<a id="item-other-tech-8"></a>
+<a id="item-other-tech-9"></a>
 ### [假日服务关停清单引发安全热议](https://www.adriankrebs.ch/blog/holiday-shutdowns/) ⭐️ 7.0/10
 
 一篇汇总假日期间关停网站的文章在 Hacker News 引发讨论，名单涵盖 Paperspace 平台全站离线、德国汉萨银行网银中断等案例。
@@ -974,7 +1068,7 @@ hackernews · hubraumhugo · 12月30日 10:37 · [社区讨论](https://news.yco
 
 ---
 
-<a id="item-other-tech-9"></a>
+<a id="item-other-tech-10"></a>
 ### [Withings 撤回封杀 GrapheneOS 决定](https://support.withings.com/hc/en-us/community/posts/54581480694033) ⭐️ 7.0/10
 
 Withings 在遭到用户反对后，撤回了将 GrapheneOS 列为不支持的安卓应用改动；此前其更新说明称 Play Integrity 现在要求注册过的操作系统。
@@ -999,7 +1093,7 @@ hackernews · privacyishuman · 12月30日 17:30 · [社区讨论](https://news.
 
 ---
 
-<a id="item-other-tech-10"></a>
+<a id="item-other-tech-11"></a>
 ### [摩尔线程发布庐山工程，打通国产算力全链条](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247974299&amp;idx=1&amp;sn=ff7b8d7dd3cbdc2882dbbf8fb8609901) ⭐️ 7.0/10
 
 摩尔线程在 MUSA 开发者大会上发布「庐山」工程，宣布打通从芯片设计到十万卡智算集群的全链条国产化，并推出 S6000 GPU 等十余款新品。
@@ -1014,7 +1108,7 @@ rss · 量子位 · 12月30日 08:33
 
 ---
 
-<a id="item-other-tech-11"></a>
+<a id="item-other-tech-12"></a>
 ### [市场监管总局发布外卖补贴规范十条](https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=7818677859660477132&amp;amp;channelId=1215) ⭐️ 7.0/10
 
 市场监管总局 12 月 30 日发布《外卖平台补贴行为规范十条》，明确平台不得强制或变相强制商家参与补贴，也不得要求商家、外卖骑手承担补贴成本。
@@ -1029,7 +1123,7 @@ telegram · zaihuapd · 12月30日 12:53
 
 ---
 
-<a id="item-other-tech-12"></a>
+<a id="item-other-tech-13"></a>
 ### [L2 辅助驾驶首个强制性国标明年实施](https://www.cs.com.cn/ssgs/cj2020/2026/12/30/detail_2026123010062992.html) ⭐️ 7.0/10
 
 市场监管总局 12 月 30 日宣布，《智能网联汽车 组合驾驶辅助系统安全要求》强制性国家标准将于 2027 年 1 月 1 日起实施，这是我国 L2 级组合驾驶辅助的首个强制性国标。
@@ -1046,7 +1140,7 @@ telegram · zaihuapd · 12月30日 13:38
 
 ---
 
-<a id="item-other-tech-13"></a>
+<a id="item-other-tech-14"></a>
 ### [希腊 1 月 1 日起禁止 15 岁以下使用社媒](https://thenextweb.com/news/greece-social-media-ban-under-15-starts-1-january) ⭐️ 7.0/10
 
 希腊宣布自 1 月 1 日起，15 岁以下儿童不得使用主要社交媒体；希腊由此成为欧盟首个实施此类全国性禁令的国家。
@@ -1056,6 +1150,19 @@ telegram · zaihuapd · 12月30日 15:23
 **「细节」** 该法于 10 月通过，覆盖 Facebook、Instagram、TikTok 和 LinkedIn，YouTube 和 Snapchat 则仅限制社交功能。年龄按出生年份划线：2012 年出生者仍可使用，2013 年出生者须等到 2028 年 1 月 1 日。Meta 和 TikTok 已承诺停用未成年账号，违规平台最高面临全球年销售额 6% 的罚款。
 
 **标签**: `#社交媒体监管`, `#未成年人保护`, `#欧盟科技政策`, `#平台合规`
+
+---
+
+<a id="item-other-tech-15"></a>
+### [美禁售中国关联汽车 至少至 2042 年](https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/) ⭐️ 7.0/10
+
+特朗普 12 月 30 日签署法案，禁止与中国有关联的汽车及车联网软硬件在美进口、制造和销售，禁令至少持续至 2042 年。
+
+telegram · zaihuapd · 12月31日 07:18
+
+**「细节」** 法案由美国国会通过，立法理由涉及国家安全与就业。美国商务部可将禁令无限期延长，针对中国重型卡车和巴士的禁令需在 2032 年前生效，违规行为将被处以民事罚款。
+
+**标签**: `#美国对华政策`, `#汽车产业`, `#车联网安全`, `#贸易禁令`, `#供应链`
 
 ---
 {% endraw %}
