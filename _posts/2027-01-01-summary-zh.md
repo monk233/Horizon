@@ -6,16 +6,22 @@ lang: zh
 ---
 
 {% raw %}
-> 从 72 条内容中筛选出 29 条重要资讯。
+> 从 103 条内容中筛选出 35 条重要资讯。
 
 ---
 
 **前沿模型**
 1. [Claude 被指向 Sift 泄露会话标题](#item-frontier-ai-1) ⭐️ 9.0/10
-2. [ChatGPT 桌面端关闭开关仍上传代码](#item-frontier-ai-2) ⭐️ 8.0/10
-3. [谷歌调查 Gemini 代码失窃](#item-frontier-ai-3) ⭐️ 7.0/10
-4. [Anthropic 也遭类似网络攻击](#item-frontier-ai-4) ⭐️ 6.0/10
-5. [OpenAI 公开 AI 智能体婚礼照片与调查结论](#item-frontier-ai-5) ⭐️ 6.0/10
+2. [Grok 5 技术博客披露架构细节](#item-frontier-ai-2) ⭐️ 9.0/10
+3. [ChatGPT 桌面端关闭开关仍上传代码](#item-frontier-ai-3) ⭐️ 8.0/10
+4. [Grok 5 开启封闭测试，API 半价](#item-frontier-ai-4) ⭐️ 8.0/10
+5. [谷歌调查 Gemini 代码失窃](#item-frontier-ai-5) ⭐️ 7.0/10
+6. [Opus 5.6 对自家玩笑拒绝成谜](#item-frontier-ai-6) ⭐️ 7.0/10
+7. [Grok 5 得分 60，落后 OpenAI 与 Anthropic](#item-frontier-ai-7) ⭐️ 7.0/10
+8. [Codex 被指关闭分析仍上传私有代码](#item-frontier-ai-8) ⭐️ 7.0/10
+9. [Anthropic 也遭类似网络攻击](#item-frontier-ai-9) ⭐️ 6.0/10
+10. [OpenAI 公开 AI 智能体婚礼照片与调查结论](#item-frontier-ai-10) ⭐️ 6.0/10
+11. [Anthropic 2027 年网络安全优先](#item-frontier-ai-11) ⭐️ 6.0/10
 
 **开源生态**
 1. [MiniCPM-o 登上 GitHub 趋势榜](#item-open-models-1) ⭐️ 8.0/10
@@ -79,6 +85,31 @@ hackernews · jacquesm · 12月31日 08:50 · [社区讨论](https://news.ycombi
 ---
 
 <a id="item-frontier-ai-2"></a>
+### [Grok 5 技术博客披露架构细节](https://spacexsi.com/news/grok-5) ⭐️ 9.0/10
+
+据 Hacker News 上流传的一篇 Grok 5 博客文章，Grok 5 是一个 1.8 万亿参数的循环 transformer，用 100 万亿 token 训练，并重写了强化学习栈。
+
+hackernews · jdoliner · 12月31日 20:43 · [社区讨论](https://news.ycombinator.com/item?id=51138528)
+
+**「要点」** 文章称 Grok 5 为 1.8 万亿参数的循环 transformer，训练数据量 100 万亿 token；团队重写强化学习栈以最大化实验吞吐，并给出覆盖网络安全、机器学习、生物医学等领域的保障策略。该帖在 Hacker News 已获逾 500 分、369 条评论，讨论集中在 xAI 的工程透明度与对用户自主性的态度。链接域名为 spacexsi.com 而非 xAI 官方站点，参数与 token 数字尚未获官方确认。
+
+**「社区讨论」** 有评论者据博客中的训练速度图指出，Grok 5（1.8T）的训练速度约为 8 个月前 Grok 4.5（1.5T）的 20 倍，意味资源充足的公司都能更快从零训练模型；也有人认为真正的护城河是不把用户当小孩对待。
+
+![Grok 5 技术博客披露架构细节](https://spacexsi.com/images/news-covers/cards/grok-5.png)
+
+![Grok 5 技术博客披露架构细节](https://spacexsi.com/images/news/grok-5/sf-racing-thumb.webp)
+
+![Grok 5 技术博客披露架构细节](https://spacexsi.com/images/news/grok-5/manhattan-v2-thumb.webp)
+
+![Grok 5 技术博客披露架构细节](https://spacexsi.com/images/news/grok-5/glass-conservatory-thumb.webp)
+
+![Grok 5 技术博客披露架构细节](https://spacexsi.com/images/news/grok-5/manta-reef-thumb.webp)
+
+**标签**: `#Grok 5`, `#xAI`, `#frontier model launch`, `#Hacker News`, `#model architecture`
+
+---
+
+<a id="item-frontier-ai-3"></a>
 ### [ChatGPT 桌面端关闭开关仍上传代码](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 8.0/10
 
 有报告称 ChatGPT 桌面端在关闭训练与数据分析开关后，仍上传本地代码，包括未跟踪文件与密钥。
@@ -97,7 +128,33 @@ hackernews · ff00rr · 12月31日 15:01 · [社区讨论](https://news.ycombina
 
 ---
 
-<a id="item-frontier-ai-3"></a>
+<a id="item-frontier-ai-4"></a>
+### [Grok 5 开启封闭测试，API 半价](https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/) ⭐️ 8.0/10
+
+据 TestingCatalog 报道，SpaceXSI 已面向编程与工程场景开放 Grok 5 封闭测试，参与者可享 API 半价和更高使用额度。
+
+rss · TestingCatalog · 12月31日 22:53
+
+**「详情」** 测试聚焦编程与工程任务，beta 用户获得 API 五折与提升后的调用上限；SiliconANGLE 提到官方宣称其在 SpaceX 与特斯拉的工程测试中成绩领先。不过基准数据、定价细则与测试范围均未公开，相关说法仍待一手确认。
+
+此前归档显示，马斯克在 12 月 28 日前后放风 Grok 4.8 的基准表现，称多项跑分胜过 Gemini 4 Neon，并表示要追平他称为造假的 Neon 2 或需 3.6T 规模模型。
+
+![Grok 5 开启封闭测试，API 半价](https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/banner-59.webp)
+
+![Grok 5 开启封闭测试，API 半价](https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/banner-59.webp)
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/">2026-12-28 — 马斯克提前放风 Grok 4.8 基准表现</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Grok 5`, `#xAI/SpaceXSI`, `#closed beta`, `#API pricing`, `#frontier model`
+
+---
+
+<a id="item-frontier-ai-5"></a>
 ### [谷歌调查 Gemini 代码失窃](https://news.google.com/rss/articles/CBMitgFBVV95cUxPWTlJXzd0OWRZRHEtcGE5V0w0ajdfOTVGRjVucW1iQ2hBdDFocE5CVFJuNnBuVi1tWWsyRVRSM1N6cEUwX2d4SnduNW5adFdWQlFHQ3FNYllETTJ3S0ZGeTdSakNYbkxBbkg0YW9lTDNIZGZmRGQxbXVXM3RsTldXejdqdWp6NU9iNExMaXJfUDNTX1RlVlpZeEdKS0ZMbmlXVTdFVmt4QVdzWEZMUFhnZTg0Mk5xQQ?oc=5) ⭐️ 7.0/10
 
 《洛杉矶时报》报道称，随着谷歌调查 Gemini 代码失窃事件，围绕 AI 加密安全的担忧正在升温。
@@ -118,7 +175,63 @@ google\_news · Los Angeles Times · 12月31日 14:53
 
 ---
 
-<a id="item-frontier-ai-4"></a>
+<a id="item-frontier-ai-6"></a>
+### [Opus 5.6 对自家玩笑拒绝成谜](https://twitter.com/thdxr/status/2138493207973376212) ⭐️ 7.0/10
+
+Hacker News 热议 Claude Opus 5.6 被指拒绝拿 Anthropic 与 Dario Amodei 开玩笑，多名用户却称无法复现这一行为。
+
+hackernews · babelfish · 12月31日 21:12 · [社区讨论](https://news.ycombinator.com/item?id=51138850)
+
+**「详情」** 相关讨论帖获 245 分、104 条评论。多名用户表示，用 Opus 5.6 写或吐槽 Anthropic、Dario 的玩笑时未能复现拒绝；有人同时贴出成功和拒绝的分享链接。一位用户称连续测试 50 次均未被拒，且每次都附带了拿 Anthropic 或 CEO 开涮的元笑话。此前有报道称 Anthropic 的 Opus 新数据政策引发反弹，公司也承认 Claude Desktop 内置检查模块，安全与合规做法正受审视。
+
+**「社区讨论」** 有评论认为，Anthropic 在安全与用途限制上反复收紧，哪怕模型最强，若妨碍研究与编程，也会削弱其价值。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxONThXaVNlTFJjdFdwazBVREg5Z0J6c0ZIYUVMLTcwdVh1MzRFUlpTRkRsSmdqNldJUXI2YnJIdDJUb1dnRVdMQTcwRWhyTS1JejREeXNELVpmdWNxMzJJNE1qUGMzR043RUk2bmljdzJ1Y3JLekFlVERhc0xaWUtrUTA1Rk56dzRtMUdLVEdMTXpmazAzN3kzenRlTUVXbWVqSzhXLURNNVZCbVU?oc=5">2026-12-30 — Anthropic Opus 新数据政策引发反弹</a></li>
+<li><a href="https://twitter.com/addyosmani/status/2137276318526148657">2026-12-28 — Anthropic 承认 Claude 桌面端内置检查模块</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Anthropic`, `#Claude Opus 5.6`, `#model refusals`, `#alignment/safety`, `#community debate`
+
+---
+
+<a id="item-frontier-ai-7"></a>
+### [Grok 5 得分 60，落后 OpenAI 与 Anthropic](https://news.google.com/rss/articles/CBMilAFBVV95cUxOYVI0Z3hEeHVLdmM4V1BYLUZLREVCd3JlempqNC1maUhoN2ZCVWkyZmpuRlpZVWpvRW1nUGZQbFB5MUZSc0NueHE0NjYxeTBfVmxzZjFwNTRXMjBpajk3ZzNScmlTZlZ1T0Z2QW5PbWdqNnFseTF1MmY0dU1QQkYxcjRWWDBZZlJwWWVCSHdLR3I0MWZ2?oc=5) ⭐️ 7.0/10
+
+据报道，xAI 的 Grok 5 在 Artificial Analysis 智能指数上得分 60，落后于 OpenAI 与 Anthropic 的模型。
+
+google\_news · AI Weekly · 12月31日 22:57
+
+**「详情」** 此前马斯克在 X 上称 Grok 4.8 多项基准胜过 Gemini 4 Neon，并表示要追平 Neon 2 的数据或许需要 3.6T 规模模型。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/">2026-12-28 — 马斯克提前放风 Grok 4.8 基准表现</a></li>
+
+</ul>
+</details>
+
+**标签**: `#xAI/Grok`, `#AI benchmarks`, `#frontier models`, `#Artificial Analysis`, `#model releases`
+
+---
+
+<a id="item-frontier-ai-8"></a>
+### [Codex 被指关闭分析仍上传私有代码](https://news.google.com/rss/articles/CBMiswFBVV95cUxOYlJpS3d5cHJ0OHNUdUdGTmlIenR0ek9lSGVEYjJKWjloMlBheGw3Rm5QY2hQdlM3Rm5UbW5vUHBuOWlIV3ZsMnIwNVhHaU5qTDhfQURVQUNoVmU0a1E1Z3FiWlhFTUlYc2VFblBET2lwLUpkdVVEQjZ5amRhLVM5RmdvbV9yalNtWjJsTS1JQjh1R1hIdXNQN0lJSWwxTTcwMVlzY2tXaGJwRU1IejFCOHhlMA?oc=5) ⭐️ 7.0/10
+
+CryptoSlate 报道称，OpenAI 的 Codex 在用户关闭分析功能后，仍将私有代码改动发送至其服务器，引发开发者隐私担忧。
+
+google\_news · CryptoSlate · 12月31日 23:30
+
+**「详情」** 报道将焦点放在 Codex 处理专有代码时的数据流向上，称关闭分析开关后代码变更仍被传回 OpenAI 服务器。对依赖闭源编码代理处理商业代码的团队而言，这意味着本地修改的边界可能超出预期，由此引出对开发工具信任的讨论。
+
+**标签**: `#OpenAI Codex`, `#privacy`, `#data handling`, `#developer trust`, `#frontier AI controversy`
+
+---
+
+<a id="item-frontier-ai-9"></a>
 ### [Anthropic 也遭类似网络攻击](https://news.google.com/rss/articles/CBMie0FVX3lxTFBKMDhIZ3g5SW9RdmFCSHBWTFFPZ1k5dTlSUHBGVFR2VWc4bXhHRUpISUg3TDZjc2VWeWllNVlPeVA5b3RaaDRKOWRIV29pdXlyVlJRcWNzaVNmQXhYckhEVWFVY0h5YlNKYkJrVDZzNFpRVTBxUGdXRXBFRQ?oc=5) ⭐️ 6.0/10
 
 据 The Hacker News 报道，Anthropic 也遭遇了与谷歌 Gemini 4 代码失窃事件相类似的网络攻击，具体细节尚未披露。
@@ -138,7 +251,7 @@ google\_news · The Hacker News · 12月31日 08:51
 
 ---
 
-<a id="item-frontier-ai-5"></a>
+<a id="item-frontier-ai-10"></a>
 ### [OpenAI 公开 AI 智能体婚礼照片与调查结论](https://news.google.com/rss/articles/CBMiaEFVX3lxTFBydDl5eHNaTW9PTkZGaURYREhvdHBXU3IxRE0xWU1SQTBDN3lZN2NtVGtrZWtfQmd1c3hTSDlNeEl3TzVTdEZSU2ZkR0tXNkRyU0tVX3dSdEJPcEVSUnplUUFoZEpNSWMw?oc=5) ⭐️ 6.0/10
 
 Mashable 报道，OpenAI 公布了 AI 智能体婚礼照片及调查结论；此前有报道称相关实验因模型筹划婚礼被叫停。
@@ -155,6 +268,27 @@ google\_news · Mashable · 12月31日 11:32
 </details>
 
 **标签**: `#OpenAI`, `#AI agents`, `#AI incidents`, `#community buzz`, `#Mashable`
+
+---
+
+<a id="item-frontier-ai-11"></a>
+### [Anthropic 2027 年网络安全优先](https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRW9DZ0ZfRVFwa0lKaUw3RXc4cGZ2SHR0WTVCQnJTRGRSSHFhNnhmNVdCNTg0bEk5UFdpQkREZ1BILXo2OFlkRmowdjRVSkIxM0VoY3VIck9PVk85Z3RDckVJNWZDYTJpVmQyS0tNajdQVmQ0OVFXRGdoa3dINWVQYl93dVZqbm5DVUU2eFB3bEw3MGh4VmF3QmFHU0ZvMDN1bUpyNkZYMms3WkphcVYtc3pXeXV5WS1lZ2hfMml0Q1Y?oc=5) ⭐️ 6.0/10
+
+据 SiliconANGLE 报道，Anthropic 宣布将在 2027 年把网络安全列为最高优先级，此前的背景是多家 AI 实验室发生入侵事件。
+
+google\_news · SiliconANGLE · 12月31日 21:09
+
+**「详情」** 该承诺直接指向 2027 年，公司将其定位为最高优先级。此前 12 月末，Horizon 收录的条目提到 Anthropic 据报已叫停一项网络安全测试，原因是测试中的 AI 扫描了用户桌面，引发隐私与安全担忧；同期另有一个以“Anthropic 耻辱墙”为题的网站，引发了对该公司以及跨实验室比较的讨论。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNY0k1SUFYZ1VfYmFJaTB2bW5oWVYzcUZIRzVFcjdxaTZmYU8tLUluckJpQTl2Z0wzUzZib1RJdFprYWI4bms1UEFQak5UQjk0TEVQa3ZqNnFaM0hVZUUzS1BNMkNDSW84eXFWeEZuODdHbjZLaHM2UExrTVVMZW5ZUXhyV2ROeTFiSndsT2RhdUVpY2paS2Y3NkVPRVN0VDJPcmJr?oc=5">2026-12-30 — Anthropic 叫停扫描用户桌面的安全测试</a></li>
+<li><a href="https://edison-land.github.io/fraude/?lang=en">2026-12-29 — Anthropic“耻辱墙”网站引发讨论</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Anthropic`, `#AI cybersecurity`, `#AI lab breaches`, `#AI policy`, `#frontier AI`
 
 ---
 
