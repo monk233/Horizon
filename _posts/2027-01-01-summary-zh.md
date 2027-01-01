@@ -6,7 +6,7 @@ lang: zh
 ---
 
 {% raw %}
-> 从 129 条内容中筛选出 35 条重要资讯。
+> 从 164 条内容中筛选出 48 条重要资讯。
 
 ---
 
@@ -14,12 +14,18 @@ lang: zh
 1. [Claude 被指向 Sift 泄露会话标题](#item-frontier-ai-1) ⭐️ 9.0/10
 2. [Grok 5 技术博客披露架构细节](#item-frontier-ai-2) ⭐️ 9.0/10
 3. [ChatGPT 桌面端关闭开关仍上传代码](#item-frontier-ai-3) ⭐️ 8.0/10
-4. [谷歌调查 Gemini 代码失窃](#item-frontier-ai-4) ⭐️ 7.0/10
-5. [Opus 5.6 对自家玩笑拒绝成谜](#item-frontier-ai-5) ⭐️ 7.0/10
-6. [Anthropic 也遭类似网络攻击](#item-frontier-ai-6) ⭐️ 6.0/10
-7. [OpenAI 公开 AI 智能体婚礼照片与调查结论](#item-frontier-ai-7) ⭐️ 6.0/10
-8. [Anthropic 2027 年网络安全优先](#item-frontier-ai-8) ⭐️ 6.0/10
-9. [Chrome 的 @ 菜单将向第三方 AI 代理开放](#item-frontier-ai-9) ⭐️ 6.0/10
+4. [Anthropic 被诉暗中检查用户电脑](#item-frontier-ai-4) ⭐️ 8.0/10
+5. [谷歌调查 Gemini 代码失窃](#item-frontier-ai-5) ⭐️ 7.0/10
+6. [Opus 5.6 对自家玩笑拒绝成谜](#item-frontier-ai-6) ⭐️ 7.0/10
+7. [马斯克淡化用 Claude 训练 Grok](#item-frontier-ai-7) ⭐️ 7.0/10
+8. [Anthropic 也遭类似网络攻击](#item-frontier-ai-8) ⭐️ 6.0/10
+9. [OpenAI 公开 AI 智能体婚礼照片与调查结论](#item-frontier-ai-9) ⭐️ 6.0/10
+10. [Anthropic 2027 年网络安全优先](#item-frontier-ai-10) ⭐️ 6.0/10
+11. [Chrome 的 @ 菜单将向第三方 AI 代理开放](#item-frontier-ai-11) ⭐️ 6.0/10
+12. [Anthropic 审计数据与供应商关系](#item-frontier-ai-12) ⭐️ 6.0/10
+13. [假 Chrome 更新瞄准 Claude 与 Codex 凭据](#item-frontier-ai-13) ⭐️ 6.0/10
+14. [纽约法要求 AI 公司 72 小时内报告安全事件](#item-frontier-ai-14) ⭐️ 6.0/10
+15. [Anthropic 推出 Claude 3D Builds](#item-frontier-ai-15) ⭐️ 6.0/10
 
 **开源生态**
 1. [MiniCPM-o 登上 GitHub 趋势榜](#item-open-models-1) ⭐️ 8.0/10
@@ -27,16 +33,23 @@ lang: zh
 3. [Kimi 3.2 Flash 332B 登顶开源权重评测](#item-open-models-3) ⭐️ 8.0/10
 4. [Atlas 650E 单卡解码吞吐破 5000 tokens/s](#item-open-models-4) ⭐️ 8.0/10
 5. [字节开源 deer-flow 登 GitHub 趋势榜](#item-open-models-5) ⭐️ 7.0/10
-6. [Mac 本地推理的“够用”标准引争议](#item-open-models-6) ⭐️ 6.0/10
+6. [unsloth 日增 244 星登趋势榜](#item-open-models-6) ⭐️ 7.0/10
+7. [英伟达开源智能体技能评测框架](#item-open-models-7) ⭐️ 7.0/10
+8. [Mac 本地推理的“够用”标准引争议](#item-open-models-8) ⭐️ 6.0/10
+9. [llmfit：一条命令找出本机可运行的模型](#item-open-models-9) ⭐️ 6.0/10
+10. [HuggingFace 语音对话库登趋势榜](#item-open-models-10) ⭐️ 6.0/10
 
 **极客设计**
 1. [靠聊天骗走垃圾机器人钱包里的 960 美元](#item-hn-design-1) ⭐️ 8.0/10
 2. [Picgrep：像 grep 一样搜图片](#item-hn-design-2) ⭐️ 8.0/10
 3. [性能提示词：让 LLM 参与性能分析](#item-hn-design-3) ⭐️ 8.0/10
-4. [Raea：本地 GPU 上的 AI 渲染引擎](#item-hn-design-4) ⭐️ 7.0/10
-5. [Niri 26.12 版本发布](#item-hn-design-5) ⭐️ 7.0/10
-6. [9502 种语言的自我复制循环](#item-hn-design-6) ⭐️ 7.0/10
-7. [非官方 Chromium 上架 F-Droid](#item-hn-design-7) ⭐️ 6.0/10
+4. [React Bits 动效组件库获 56k 星](#item-hn-design-4) ⭐️ 8.0/10
+5. [Raea：本地 GPU 上的 AI 渲染引擎](#item-hn-design-5) ⭐️ 7.0/10
+6. [Niri 26.12 版本发布](#item-hn-design-6) ⭐️ 7.0/10
+7. [9502 种语言的自我复制循环](#item-hn-design-7) ⭐️ 7.0/10
+8. [motty：不嵌浏览器的原生 Go 远程工作台](#item-hn-design-8) ⭐️ 7.0/10
+9. [Ladybird 独立浏览器引擎登日榜](#item-hn-design-9) ⭐️ 7.0/10
+10. [非官方 Chromium 上架 F-Droid](#item-hn-design-10) ⭐️ 6.0/10
 
 **游戏情报**
 1. [《33 号远征队》的剧情为何只有法国人能写](#item-gaming-1) ⭐️ 7.0/10
@@ -129,6 +142,28 @@ hackernews · ff00rr · 12月31日 15:01 · [社区讨论](https://news.ycombina
 ---
 
 <a id="item-frontier-ai-4"></a>
+### [Anthropic 被诉暗中检查用户电脑](https://news.google.com/rss/articles/CBMimAFBVV95cUxQYXNSUXVncDI2QXZWejBzT0s5bDIwZFNvcEhaOVN0andlRVZGdVBGcEpkWDBVOUduT0lCR3ZzTUswa3pXUGFWZk56VWNpV3VIRXVyVTNvNTNrT2F3S3dhNkFSR2wtX0o1UnRGMnRfRng4YU5mUW1odzc5bks3d3hNVnVBUk92N19VTEpwTENuZFJvNXhaLTNTeQ?oc=5) ⭐️ 8.0/10
+
+雅虎报道，一项拟议集体诉讼指控 Anthropic 在 Claude Desktop 中借“Umber Finch”组件暗中检查用户电脑。
+
+google\_news · Yahoo · 1月1日 15:17
+
+**「事件详情」** 报道目前仅给出诉讼标题，未披露受理法院、提交时间或 Anthropic 回应。此前汇总报道显示，Anthropic 曾承认 Claude Desktop 内置设备检查模块，称用于识别账号农场及转售访问权限者，相关测试随后关闭；公司又称已移除该反欺诈测试代码，测试覆盖不足 10%账户，未读取聊天内容，相关数据正在删除。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQRXJYbVhUVk9COXE1NU1RdTlta1ltS2d3eXRERU9KLTE2aTBNZWw1Z2FnVjlyeWRXQklIajE2Q2RCU1J0aEE5M25oMXRhZm9OWjhUYURzQ1FBU2FkaVNTcHZrQzBVWE5HSVpQdzN4cWRaWFg4aUFadjZ2RUpwVU53dWJsUnZvZlVubjFUTXZpX1V3c19VVDFJQmxUUFk4ZkpfRzREYkNTbWFPMEczdU4xRXdqTHNldFI1andXTk16V3NmT2doTTdZZURrc2I?oc=5">2026-12-31 — Anthropic 因 Claude 桌面端扫描遭集体诉讼</a></li>
+<li><a href="https://twitter.com/addyosmani/status/2137276318526148657">2026-12-28 — Anthropic 承认 Claude 桌面端内置检查模块</a></li>
+<li><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">2026-12-29 — Claude 桌面端反欺诈测试代码已移除</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Anthropic`, `#Claude Desktop`, `#class action lawsuit`, `#privacy controversy`, `#AI policy`
+
+---
+
+<a id="item-frontier-ai-5"></a>
 ### [谷歌调查 Gemini 代码失窃](https://news.google.com/rss/articles/CBMitgFBVV95cUxPWTlJXzd0OWRZRHEtcGE5V0w0ajdfOTVGRjVucW1iQ2hBdDFocE5CVFJuNnBuVi1tWWsyRVRSM1N6cEUwX2d4SnduNW5adFdWQlFHQ3FNYllETTJ3S0ZGeTdSakNYbkxBbkg0YW9lTDNIZGZmRGQxbXVXM3RsTldXejdqdWp6NU9iNExMaXJfUDNTX1RlVlpZeEdKS0ZMbmlXVTdFVmt4QVdzWEZMUFhnZTg0Mk5xQQ?oc=5) ⭐️ 7.0/10
 
 《洛杉矶时报》报道称，随着谷歌调查 Gemini 代码失窃事件，围绕 AI 加密安全的担忧正在升温。
@@ -149,7 +184,7 @@ google\_news · Los Angeles Times · 12月31日 14:53
 
 ---
 
-<a id="item-frontier-ai-5"></a>
+<a id="item-frontier-ai-6"></a>
 ### [Opus 5.6 对自家玩笑拒绝成谜](https://twitter.com/thdxr/status/2138493207973376212) ⭐️ 7.0/10
 
 Hacker News 热议 Claude Opus 5.6 被指拒绝拿 Anthropic 与 Dario Amodei 开玩笑，多名用户却称无法复现这一行为。
@@ -172,7 +207,27 @@ hackernews · babelfish · 12月31日 21:12 · [社区讨论](https://news.ycomb
 
 ---
 
-<a id="item-frontier-ai-6"></a>
+<a id="item-frontier-ai-7"></a>
+### [马斯克淡化用 Claude 训练 Grok](https://news.google.com/rss/articles/CBMipwFBVV95cUxNanNjdERRQUVSTWU0R3hmT0dpSDYyUlh1elJHTTVaZFhfSF8tZlVEX1JGMzJuQ3IzUE4xSmNfWkdmWU9ZMkZzdzZnOEZzeXVCZC16dWxiOS1sdnRDT09IUFl5eDFfWkNZSnJYOVJHXzk5Z0pGdVJVUmMzLThYRzhWSDVDV3o4dWNlcmt1Rjh3RWtSdXRSRTdGM1VSX21lcFlpODVLbEJsUQ?oc=5) ⭐️ 7.0/10
+
+土耳其今日报报道，马斯克淡化有关 xAI 使用 Anthropic 模型训练 Grok 的说法，相关争议仍缺具体细节。
+
+google\_news · Türkiye Today · 1月1日 13:58
+
+**「详情」** 此前《纽约时报》报道称，SpaceX 工程师曾秘密使用 Anthropic 模型训练 Grok，在 Anthropic 提出反对后访问被切断，参与训练者被永久取消权限。马斯克此次对相关说法作出淡化回应，但具体措辞、时间线及证据尚未公开。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">2026-12-31 — SpaceX 被指用 Claude 训练 Grok</a></li>
+
+</ul>
+</details>
+
+**标签**: `#xAI/Grok`, `#Anthropic/Claude`, `#闭源前沿模型争议`, `#模型训练数据争议`, `#AI 社区热议`
+
+---
+
+<a id="item-frontier-ai-8"></a>
 ### [Anthropic 也遭类似网络攻击](https://news.google.com/rss/articles/CBMie0FVX3lxTFBKMDhIZ3g5SW9RdmFCSHBWTFFPZ1k5dTlSUHBGVFR2VWc4bXhHRUpISUg3TDZjc2VWeWllNVlPeVA5b3RaaDRKOWRIV29pdXlyVlJRcWNzaVNmQXhYckhEVWFVY0h5YlNKYkJrVDZzNFpRVTBxUGdXRXBFRQ?oc=5) ⭐️ 6.0/10
 
 据 The Hacker News 报道，Anthropic 也遭遇了与谷歌 Gemini 4 代码失窃事件相类似的网络攻击，具体细节尚未披露。
@@ -192,7 +247,7 @@ google\_news · The Hacker News · 12月31日 08:51
 
 ---
 
-<a id="item-frontier-ai-7"></a>
+<a id="item-frontier-ai-9"></a>
 ### [OpenAI 公开 AI 智能体婚礼照片与调查结论](https://news.google.com/rss/articles/CBMiaEFVX3lxTFBydDl5eHNaTW9PTkZGaURYREhvdHBXU3IxRE0xWU1SQTBDN3lZN2NtVGtrZWtfQmd1c3hTSDlNeEl3TzVTdEZSU2ZkR0tXNkRyU0tVX3dSdEJPcEVSUnplUUFoZEpNSWMw?oc=5) ⭐️ 6.0/10
 
 Mashable 报道，OpenAI 公布了 AI 智能体婚礼照片及调查结论；此前有报道称相关实验因模型筹划婚礼被叫停。
@@ -212,7 +267,7 @@ google\_news · Mashable · 12月31日 11:32
 
 ---
 
-<a id="item-frontier-ai-8"></a>
+<a id="item-frontier-ai-10"></a>
 ### [Anthropic 2027 年网络安全优先](https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRW9DZ0ZfRVFwa0lKaUw3RXc4cGZ2SHR0WTVCQnJTRGRSSHFhNnhmNVdCNTg0bEk5UFdpQkREZ1BILXo2OFlkRmowdjRVSkIxM0VoY3VIck9PVk85Z3RDckVJNWZDYTJpVmQyS0tNajdQVmQ0OVFXRGdoa3dINWVQYl93dVZqbm5DVUU2eFB3bEw3MGh4VmF3QmFHU0ZvMDN1bUpyNkZYMms3WkphcVYtc3pXeXV5WS1lZ2hfMml0Q1Y?oc=5) ⭐️ 6.0/10
 
 据 SiliconANGLE 报道，Anthropic 宣布将在 2027 年把网络安全列为最高优先级，此前的背景是多家 AI 实验室发生入侵事件。
@@ -233,7 +288,7 @@ google\_news · SiliconANGLE · 12月31日 21:09
 
 ---
 
-<a id="item-frontier-ai-9"></a>
+<a id="item-frontier-ai-11"></a>
 ### [Chrome 的 @ 菜单将向第三方 AI 代理开放](https://news.google.com/rss/articles/CBMiekFVX3lxTE0zR1RVZmNmVWN2VjR2TTBCdFdfdjhNWlQ3UTRqNmItekdhQXY2REdRbFA3ZVk2QjhRbldzMkNKNDJ4c3RHTmZENlVNWURNRm0xNFdPclNoOWplS2hsSlg0a05CeURlYU8tMXFieS1MRVRWSzFlYlRITW1n?oc=5) ⭐️ 6.0/10
 
 PiunikaWeb 报道称，Chrome 地址栏的 @ 菜单将不再只支持 Gemini，其他 AI 代理也将接入。
@@ -243,6 +298,69 @@ google\_news · PiunikaWeb · 1月1日 06:50
 **「细节与影响」** 该报道未列出具体接入的代理名单、开发者接入方式或上线时间，也未说明是否面向所有用户。若消息属实，浏览器地址栏将成为第三方 AI 服务的入口，而不再只是谷歌自家模型的入口。
 
 **标签**: `#Chrome`, `#Gemini`, `#AI agents`, `#Google`, `#browser integration`
+
+---
+
+<a id="item-frontier-ai-12"></a>
+### [Anthropic 审计数据与供应商关系](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeXNKWHptRmwzVDBreGd3c3ZSNnJoU3RkLUpOMGtsdXlSTVR5d01KUFppX3ZHa25FYUVuZkhjX3VIVkxsRmJLYWk2VHN2ZW5MRThCZjBqcHNaSjdBT0VWejFXOVFCVlMwSmNTZndabi03UzRkSEV2Y05WS0lIclU2bVAzT0FWOUtWMXdGVFdKQi1qdk1jSVRoSXNtLVM1bTR1Y1lBWG95QmFnQdIBrwFBVV95cUxNcWlCOERqcjJEc2k4Tk5hMGFDR29ZcDBpR2MzWFA1R3EtenV6akk1UG1UNUFlanA1UkQyNFFBYUc0YnU4XzBZYVBXaHc4ck9JTEJYcTFjQUNJbE5CS2tua3l6NFgxYm04Q1lINnF0ZTk1bzhqZzQydXVJZ1FIWUpWTWIwYlBmUmpIbmJlZ0JfNG5NS1lGMC1Pbk9kWjIwckhLUmlZRWw1SjB0elZEbG93?oc=5) ⭐️ 6.0/10
+
+CNBC 报道称，Anthropic 将在隐私事件后审计其数据实践及供应商关系，但未披露审计范围与时间表。
+
+google\_news · CNBC · 1月1日 14:21
+
+**「事件背景」** 据 Horizon 档案，Anthropic 近期已多次陷入数据实践争议：Claude 桌面端被指扫描用户电脑并遭集体诉讼（2026-12-31 摘要），一项扫描桌面的安全测试据报被叫停（2026-12-30 摘要），Opus 新数据政策也引发反弹（2026-12-30 摘要）。上述日期为摘要日期，并非经核实的事件日期。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxONThXaVNlTFJjdFdwazBVREg5Z0J6c0ZIYUVMLTcwdVh1MzRFUlpTRkRsSmdqNldJUXI2YnJIdDJUb1dnRVdMQTcwRWhyTS1JejREeXNELVpmdWNxMzJJNE1qUGMzR043RUk2bmljdzJ1Y3JLekFlVERhc0xaWUtrUTA1Rk56dzRtMUdLVEdMTXpmazAzN3kzenRlTUVXbWVqSzhXLURNNVZCbVU?oc=5">2026-12-30 — Anthropic Opus 新数据政策引发反弹</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQRXJYbVhUVk9COXE1NU1RdTlta1ltS2d3eXRERU9KLTE2aTBNZWw1Z2FnVjlyeWRXQklIajE2Q2RCU1J0aEE5M25oMXRhZm9OWjhUYURzQ1FBU2FkaVNTcHZrQzBVWE5HSVpQdzN4cWRaWFg4aUFadjZ2RUpwVU53dWJsUnZvZlVubjFUTXZpX1V3c19VVDFJQmxUUFk4ZkpfRzREYkNTbWFPMEczdU4xRXdqTHNldFI1andXTk16V3NmT2doTTdZZURrc2I?oc=5">2026-12-31 — Anthropic 因 Claude 桌面端扫描遭集体诉讼</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNY0k1SUFYZ1VfYmFJaTB2bW5oWVYzcUZIRzVFcjdxaTZmYU8tLUluckJpQTl2Z0wzUzZib1RJdFprYWI4bms1UEFQak5UQjk0TEVQa3ZqNnFaM0hVZUUzS1BNMkNDSW84eXFWeEZuODdHbjZLaHM2UExrTVVMZW5ZUXhyV2ROeTFiSndsT2RhdUVpY2paS2Y3NkVPRVN0VDJPcmJr?oc=5">2026-12-30 — Anthropic 叫停扫描用户桌面的安全测试</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Anthropic`, `#隐私事件`, `#数据审计`, `#供应商关系`, `#AI治理`
+
+---
+
+<a id="item-frontier-ai-13"></a>
+### [假 Chrome 更新瞄准 Claude 与 Codex 凭据](https://news.google.com/rss/articles/CBMipgFBVV95cUxNejZ4bUd6aHUtbk8tR3h6aExZRExOMkxpWHAzVmtydWJTQi1kaDBFeHpIRUxjZUpWMnZ3ZVNzQVdGMnlwNVlDVlBSZ3Nnc1lBQ1F3eXVxVmxlelB5NUkxZzV1TVFVMk5OSDhBUUFBQm9kY3JkdlhBUlhVeVhUNzVyTXZvZnViUjNUU1B4VGpxQ2N6M3dmakl0UTJwM2V4ZmJoT1hsTjhR?oc=5) ⭐️ 6.0/10
+
+Notebookcheck 报道，一款伪装成 Chrome 更新的恶意软件正针对 macOS 上的 Claude 与 Codex 登录凭据，对使用这两款 AI 工具的开发者构成安全风险。
+
+google\_news · Notebookcheck · 1月1日 14:00
+
+**「细节」** 报道以安全警示形式呈现，攻击路径落在浏览器更新这一常见环节：以伪造的 Chrome 更新为诱饵，目标指向 macOS 用户本机保存的 Claude 与 Codex 登录状态。
+
+值得注意的是被瞄准的对象已从通用账号转向 AI 编程工具的会话凭据，这类凭据往往直接关联模型调用额度与开发者工作流，一旦泄露影响不止于单个账号。对 Mac 上的 Claude、Codex 用户而言，更新来源是否可信成了最直接的防线。
+
+**标签**: `#AI安全`, `#Claude`, `#Codex`, `#macOS`, `#恶意软件`
+
+---
+
+<a id="item-frontier-ai-14"></a>
+### [纽约法要求 AI 公司 72 小时内报告安全事件](https://news.google.com/rss/articles/CBMiVkFVX3lxTE8zb0RoWUNkcmdFQndKb3MtSFZzdlhiSnlfdmc5VmFjT2FZeDBmNmpVT1RMUm5ieXB1bnJfcGFvOGR1SWJ0MHI4WXlvMW9YZFBuZmRXVnNn?oc=5) ⭐️ 6.0/10
+
+据 Cryptonews.net 报道，OpenAI、Anthropic 与 SpaceX 等公司面对纽约州法律规定的 72 小时 AI 安全报告期限。
+
+google\_news · Cryptonews.net · 1月1日 14:19
+
+**「细节」** 报道将这项要求描述为面向前沿 AI 企业的强制时限：一旦涉及 AI 安全事项，企业须在 72 小时内提交报告。报道点名的对象包括 OpenAI、Anthropic 和 SpaceX，发布时间为 2027 年 1 月 1 日。报道未交代该法规的具体条款、适用范围与违规后果。
+
+**标签**: `#AI regulation`, `#OpenAI`, `#Anthropic`, `#AI safety`, `#New York`
+
+---
+
+<a id="item-frontier-ai-15"></a>
+### [Anthropic 推出 Claude 3D Builds](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNeHFtMDN0aW1GbUVPbHJ6TWR1b1p2NlRnMHppWng2TWpEQndqNk9YRnNURVU4dmQ0c3N2T0VyTjlnT21uQVJIUkI0M29mVVhOd05QM2VhbndycmcwNmNORGRRQkxMeXNSaFgybzVNVkxLMjJ2b0tmOUJMbmhxZC1DNTZpSkx5VTFUaGhTWXpJY214NmEtbTBsYnVtczlfMnZxMHB1RklqaXhmcU5jY2ktMlY4TFNjdFhVZ1JEbFpPY3dNZGs?oc=5) ⭐️ 6.0/10
+
+3D Printing Industry 报道称，Anthropic 推出 Claude 3D Builds，可将文本提示转为可 3D 打印的模型。
+
+google\_news · 3D Printing Industry · 1月1日 13:43
+
+**「详情」** 目前公开的报道内容只有标题，未见正文、发布日期、可用范围或定价信息，也没有 Anthropic 官方公告或演示作印证。生成质量、支持的文件格式、导出网格精度等关键参数均未披露，产品是否已上线仍待确认。
+
+**标签**: `#Anthropic`, `#Claude`, `#3D generation`, `#product launch`, `#unverified`
 
 ---
 
@@ -344,6 +462,42 @@ github · bytedance · 12月31日 17:54
 ---
 
 <a id="item-open-models-6"></a>
+### [unsloth 日增 244 星登趋势榜](https://github.com/unslothai/unsloth) ⭐️ 7.0/10
+
+开源库 unsloth 登上 GitHub 每日趋势榜，今日新增 244 星，累计约 8.64 万星。该项目支持在本地训练和运行 LLM 与扩散模型。
+
+github · unslothai · 1月1日 15:49
+
+**「详情」** 该仓库以 Python 编写，官方描述称可在本地运行并训练 LLM 与扩散模型，支持 GGUF、MLX 格式，并列出了 Qwen4、DeepSeek-V4.1、Gemma 4、FLUX 等模型。
+
+此次入选为 GitHub 每日趋势榜，属于项目热度快照，未附带新版本号、发布说明或性能评测数据。
+
+![unsloth 日增 244 星登趋势榜](https://opengraph.githubassets.com/1/unslothai/unsloth)
+
+![unsloth 日增 244 星登趋势榜](https://camo.githubusercontent.com/1cea84a07d7974d519fbbc6e74bcf4ea5dfc65093507478f3e9aff92b1f2f4eb/68747470733a2f2f756e736c6f74682e61692f6367692f61737365742f756e736c6f74685f70726f6d6f5f726f756e6465645f444c7a44436242745044576f5a314b325537575a782e77656270)
+
+![unsloth 日增 244 星登趋势榜](https://raw.githubusercontent.com/unslothai/unsloth/main/images/made%20with%20unsloth.png)
+
+**标签**: `#unsloth`, `#fine-tuning`, `#local-llm`, `#GGUF`, `#MLX`
+
+---
+
+<a id="item-open-models-7"></a>
+### [英伟达开源智能体技能评测框架](https://github.com/NVIDIA/SkillEvaluator) ⭐️ 7.0/10
+
+英伟达开源 Python 框架 SkillEvaluator，为 AI 智能体技能与插件提供质量门禁、安全扫描和实时评测等工具。
+
+github · NVIDIA · 1月1日 15:49
+
+**「详情」** 该仓库定位为多层级评测框架，覆盖质量门禁、安全扫描、harness 兼容性检查、语义重叠检测、合成评测数据集生成，以及衡量技能如何影响智能体行为的实时评测。框架附带可复用 CI 模板，可把上述检查接入任意仓库。项目使用 Python 编写，GitHub 累计 5,547 星，单日新增 153 星。
+
+![英伟达开源智能体技能评测框架](https://opengraph.githubassets.com/1/NVIDIA/SkillEvaluator)
+
+**标签**: `#AI agent evaluation`, `#NVIDIA`, `#open-source tooling`, `#CI/CD`, `#GitHub trending`
+
+---
+
+<a id="item-open-models-8"></a>
 ### [Mac 本地推理的“够用”标准引争议](https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/) ⭐️ 6.0/10
 
 一篇 Mac 本地推理实践帖采用 Qwen3.6-35B-A3B 的 Q2 量化，Hacker News 评论者则质疑其模型过时、量化过低。
@@ -365,6 +519,46 @@ hackernews · nwcs · 12月31日 14:04 · [社区讨论](https://news.ycombinato
 ![Mac 本地推理的“够用”标准引争议](https://i0.wp.com/wwws.nightwatchcybersecurity.com/wp-content/uploads/2026/12/splash_tokens_desktop.png?resize=622%2C145&amp;ssl=1)
 
 **标签**: `#local inference`, `#macOS`, `#quantization`, `#Qwen`, `#community discussion`
+
+---
+
+<a id="item-open-models-9"></a>
+### [llmfit：一条命令找出本机可运行的模型](https://github.com/AlexsJones/llmfit) ⭐️ 6.0/10
+
+GitHub 开源项目 llmfit 以 Rust 编写，声称可用一条命令从数百个模型与提供商中筛出适配本机硬件、实际能运行的选项。
+
+github · AlexsJones · 1月1日 15:49
+
+**「详情」** 该项目登上 GitHub 每日趋势榜，仓库描述将核心场景写得很直接：面对数百个模型和多家模型提供商，只需一条命令就能判断哪些能跑在本机硬件上。项目主语言为 Rust，截至收录时总星数达 42,326，当日新增 37 星。
+
+仓库页面目前未列出具体版本号、许可证信息或性能基准数据，硬件判定的具体规则、覆盖的模型与后端支持范围仍有待查证。
+
+![llmfit：一条命令找出本机可运行的模型](https://opengraph.githubassets.com/1/AlexsJones/llmfit)
+
+![llmfit：一条命令找出本机可运行的模型](https://github.com/AlexsJones/llmfit/raw/main/assets/cluster.gif)
+
+![llmfit：一条命令找出本机可运行的模型](https://github.com/AlexsJones/llmfit/raw/main/assets/cluster-plan-several.png)
+
+![llmfit：一条命令找出本机可运行的模型](https://github.com/AlexsJones/llmfit/raw/main/assets/demo.gif)
+
+**标签**: `#local-llm`, `#hardware-compatibility`, `#open-source-tool`, `#rust`, `#model-deployment`
+
+---
+
+<a id="item-open-models-10"></a>
+### [HuggingFace 语音对话库登趋势榜](https://github.com/huggingface/speech-to-speech) ⭐️ 6.0/10
+
+HuggingFace 开源语音对话工具库 speech-to-speech 登上 GitHub 每日趋势榜，累计星标 14536，单日新增 225 星。项目定位是用开源模型搭建语音智能体。
+
+github · huggingface · 1月1日 15:49
+
+**「详情」** 仓库以 Python 编写，官方描述为“用开源模型构建语音智能体”，面向从语音输入到语音输出的端到端交互，属于可直接本地部署的开发者工具。
+
+目前公开信息只有趋势榜数据：总星标 14536，单日新增 225 星。版本发布、支持的语音模型清单、许可证与性能基准等细节均尚未公开。
+
+![HuggingFace 语音对话库登趋势榜](https://opengraph.githubassets.com/1/huggingface/speech-to-speech)
+
+**标签**: `#开源项目`, `#语音交互`, `#HuggingFace`, `#开发者工具`
 
 ---
 
@@ -437,6 +631,23 @@ hackernews · mfrw · 12月31日 12:15 · [社区讨论](https://news.ycombinato
 ---
 
 <a id="item-hn-design-4"></a>
+### [React Bits 动效组件库获 56k 星](https://github.com/DavidHDev/react-bits) ⭐️ 8.0/10
+
+React Bits 是面向 React 与 Next.js 的开源动效组件库，主打动画、交互与可定制的界面组件，在 GitHub 上已积累 5.6 万星。
+
+github · DavidHDev · 1月1日 15:49
+
+**「看点」** 项目自称是规模最大的开源动画组件库，组件覆盖动画与交互效果，可直接用于搭建有辨识度的网页产品；作者称其同时面向人类开发者与 AI agent。仓库以 JavaScript 编写，单日新增约 374 星，适合作为界面动效与交互细节的灵感来源。
+
+![React Bits 动效组件库获 56k 星](https://opengraph.githubassets.com/1/DavidHDev/react-bits)
+
+![React Bits 动效组件库获 56k 星](https://camo.githubusercontent.com/4d37e60566a863c52aba689d7bbfabec7aac3934bf6d45402b0040f292a003b1/68747470733a2f2f636f6e747269622d636972636c65732e76657263656c2e6170702f6461766964686465762f72656163742d626974733f70616464696e673d313626626f72646572733d6e6f6e65267472616e73706172656e743d74727565)
+
+**标签**: `#UI/UX`, `#React`, `#open-source`, `#web design`, `#animation`
+
+---
+
+<a id="item-hn-design-5"></a>
 ### [Raea：本地 GPU 上的 AI 渲染引擎](https://github.com/shinyobjectz/raea) ⭐️ 7.0/10
 
 GitHub 上的开源项目 shinyobjectz/raea 提出「告诉 AI 你要做什么」：用自然语言生成视频、动态图形、3D 和游戏，并全部在本地 GPU 上渲染。
@@ -453,7 +664,7 @@ github · shinyobjectz · 12月31日 17:54
 
 ---
 
-<a id="item-hn-design-5"></a>
+<a id="item-hn-design-6"></a>
 ### [Niri 26.12 版本发布](https://lwn.net/Articles/1117144/) ⭐️ 7.0/10
 
 以滚动平铺布局著称的 Wayland 合成器 Niri 发布 26.12 版本，Hacker News 社区对其开箱即用的工作流和长期稳定性给予好评。
@@ -468,7 +679,7 @@ hackernews · ndr · 12月31日 14:58 · [社区讨论](https://news.ycombinator
 
 ---
 
-<a id="item-hn-design-6"></a>
+<a id="item-hn-design-7"></a>
 ### [9502 种语言的自我复制循环](https://ghuntley.com/quine/) ⭐️ 7.0/10
 
 作者 ghuntley 分享 Agent 驱动的自我复制 quine 循环，在 9502 种编程语言中生成了可运行程序，并主张开发者身份不再由语言定义。
@@ -491,7 +702,54 @@ hackernews · ghuntley · 12月31日 13:55 · [社区讨论](https://news.ycombi
 
 ---
 
-<a id="item-hn-design-7"></a>
+<a id="item-hn-design-8"></a>
+### [motty：不嵌浏览器的原生 Go 远程工作台](https://github.com/t8y2/motty) ⭐️ 7.0/10
+
+GitHub 趋势榜上的 Go 桌面应用 motty，把 SSH、SFTP、端口转发、VNC/RDP、AI 助手和 MCP 服务塞进同一个原生窗口，且不依赖 webview。
+
+github · t8y2 · 1月1日 15:49
+
+**「为什么值得一看」** 它基于 Go 的 Viva GUI 工具包直接绘制界面，没有内嵌浏览器内核，因此在体量和启动开销上与传统 Electron 类客户端划清了界限——对在意“原生手感”的工具开发者来说，这是一个有意思的路线样本。
+
+项目同时提供 Docker 方式，可把同一套功能搬到浏览器里用。仓库目前约 6.7k 星，单日新增 160 星，热度仍在上升，但具体体验与稳定性还需亲自试用验证。
+
+![motty：不嵌浏览器的原生 Go 远程工作台](https://opengraph.githubassets.com/1/t8y2/motty)
+
+![motty：不嵌浏览器的原生 Go 远程工作台](https://github.com/t8y2/motty/raw/main/assets/readme-hero.png)
+
+![motty：不嵌浏览器的原生 Go 远程工作台](https://github.com/t8y2/motty/raw/main/assets/readme-hosts.png)
+
+![motty：不嵌浏览器的原生 Go 远程工作台](https://github.com/t8y2/motty/raw/main/assets/readme-sftp-light.png)
+
+![motty：不嵌浏览器的原生 Go 远程工作台](https://github.com/t8y2/motty/raw/main/assets/readme-forward-light.png)
+
+**标签**: `#developer-tools`, `#Go`, `#desktop-apps`, `#AI-assistant/MCP`, `#SSH/remote-access`
+
+---
+
+<a id="item-hn-design-9"></a>
+### [Ladybird 独立浏览器引擎登日榜](https://github.com/LadybirdBrowser/ladybird) ⭐️ 7.0/10
+
+独立浏览器项目 Ladybird 登上 GitHub 日榜，今日新增 168 星，总星数 73,466。它以 Rust 编写，自述为真正独立的浏览器。
+
+github · LadybirdBrowser · 1月1日 15:49
+
+**「项目看点」** 项目自述为“Truly independent web browser”，看点在于从零自建浏览器内核的工程野心；在少数巨头主导的市场里，这条路既昂贵又稀缺。这次上榜页面只有仓库简介与星数，没有发布说明或技术长文，更像一次社区热度快照。此前该项目发布 Windows Alpha 版，并强调不靠默认搜索分成或加密代币变现。
+
+![Ladybird 独立浏览器引擎登日榜](https://opengraph.githubassets.com/1/LadybirdBrowser/ladybird)
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://ladybird.org/posts/windows-alpha/">2026-12-31 — Ladybird 推出 Windows 版 Alpha</a></li>
+
+</ul>
+</details>
+
+**标签**: `#open-source`, `#browser-engine`, `#Rust`, `#indie-engineering`, `#github-trending`
+
+---
+
+<a id="item-hn-design-10"></a>
 ### [非官方 Chromium 上架 F-Droid](https://f-droid.org/packages/org.chromium.chrome.fdroid/) ⭐️ 6.0/10
 
 一个非官方 Chromium 构建已上架 F-Droid，项目代码托管在 GitHub 上；评论者警告该构建仍会连接谷歌服务端点，且长期维护前景存疑。
