@@ -6,7 +6,7 @@ lang: zh
 ---
 
 {% raw %}
-> 从 103 条内容中筛选出 35 条重要资讯。
+> 从 129 条内容中筛选出 35 条重要资讯。
 
 ---
 
@@ -14,21 +14,20 @@ lang: zh
 1. [Claude 被指向 Sift 泄露会话标题](#item-frontier-ai-1) ⭐️ 9.0/10
 2. [Grok 5 技术博客披露架构细节](#item-frontier-ai-2) ⭐️ 9.0/10
 3. [ChatGPT 桌面端关闭开关仍上传代码](#item-frontier-ai-3) ⭐️ 8.0/10
-4. [Grok 5 开启封闭测试，API 半价](#item-frontier-ai-4) ⭐️ 8.0/10
-5. [谷歌调查 Gemini 代码失窃](#item-frontier-ai-5) ⭐️ 7.0/10
-6. [Opus 5.6 对自家玩笑拒绝成谜](#item-frontier-ai-6) ⭐️ 7.0/10
-7. [Grok 5 得分 60，落后 OpenAI 与 Anthropic](#item-frontier-ai-7) ⭐️ 7.0/10
-8. [Codex 被指关闭分析仍上传私有代码](#item-frontier-ai-8) ⭐️ 7.0/10
-9. [Anthropic 也遭类似网络攻击](#item-frontier-ai-9) ⭐️ 6.0/10
-10. [OpenAI 公开 AI 智能体婚礼照片与调查结论](#item-frontier-ai-10) ⭐️ 6.0/10
-11. [Anthropic 2027 年网络安全优先](#item-frontier-ai-11) ⭐️ 6.0/10
+4. [谷歌调查 Gemini 代码失窃](#item-frontier-ai-4) ⭐️ 7.0/10
+5. [Opus 5.6 对自家玩笑拒绝成谜](#item-frontier-ai-5) ⭐️ 7.0/10
+6. [Anthropic 也遭类似网络攻击](#item-frontier-ai-6) ⭐️ 6.0/10
+7. [OpenAI 公开 AI 智能体婚礼照片与调查结论](#item-frontier-ai-7) ⭐️ 6.0/10
+8. [Anthropic 2027 年网络安全优先](#item-frontier-ai-8) ⭐️ 6.0/10
+9. [Chrome 的 @ 菜单将向第三方 AI 代理开放](#item-frontier-ai-9) ⭐️ 6.0/10
 
 **开源生态**
 1. [MiniCPM-o 登上 GitHub 趋势榜](#item-open-models-1) ⭐️ 8.0/10
 2. [llama.cpp v1.3.0：磁盘 MoE 缓存与多模型支持](#item-open-models-2) ⭐️ 8.0/10
 3. [Kimi 3.2 Flash 332B 登顶开源权重评测](#item-open-models-3) ⭐️ 8.0/10
-4. [字节开源 deer-flow 登 GitHub 趋势榜](#item-open-models-4) ⭐️ 7.0/10
-5. [Mac 本地推理的“够用”标准引争议](#item-open-models-5) ⭐️ 6.0/10
+4. [Atlas 650E 单卡解码吞吐破 5000 tokens/s](#item-open-models-4) ⭐️ 8.0/10
+5. [字节开源 deer-flow 登 GitHub 趋势榜](#item-open-models-5) ⭐️ 7.0/10
+6. [Mac 本地推理的“够用”标准引争议](#item-open-models-6) ⭐️ 6.0/10
 
 **极客设计**
 1. [靠聊天骗走垃圾机器人钱包里的 960 美元](#item-hn-design-1) ⭐️ 8.0/10
@@ -54,6 +53,7 @@ lang: zh
 3. [4chan 全站封禁真人色情内容](#item-other-tech-3) ⭐️ 7.0/10
 4. [ARTEX 自主攻击代理与防御思路](#item-other-tech-4) ⭐️ 7.0/10
 5. [WhatsApp 元数据收集削弱加密](#item-other-tech-5) ⭐️ 7.0/10
+6. [特斯拉首曝第三代 Optimus 自主演示](#item-other-tech-6) ⭐️ 7.0/10
 
 ---
 
@@ -129,32 +129,6 @@ hackernews · ff00rr · 12月31日 15:01 · [社区讨论](https://news.ycombina
 ---
 
 <a id="item-frontier-ai-4"></a>
-### [Grok 5 开启封闭测试，API 半价](https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/) ⭐️ 8.0/10
-
-据 TestingCatalog 报道，SpaceXSI 已面向编程与工程场景开放 Grok 5 封闭测试，参与者可享 API 半价和更高使用额度。
-
-rss · TestingCatalog · 12月31日 22:53
-
-**「详情」** 测试聚焦编程与工程任务，beta 用户获得 API 五折与提升后的调用上限；SiliconANGLE 提到官方宣称其在 SpaceX 与特斯拉的工程测试中成绩领先。不过基准数据、定价细则与测试范围均未公开，相关说法仍待一手确认。
-
-此前归档显示，马斯克在 12 月 28 日前后放风 Grok 4.8 的基准表现，称多项跑分胜过 Gemini 4 Neon，并表示要追平他称为造假的 Neon 2 或需 3.6T 规模模型。
-
-![Grok 5 开启封闭测试，API 半价](https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/2026/12/banner-59.webp)
-
-![Grok 5 开启封闭测试，API 半价](https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/banner-59.webp)
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/">2026-12-28 — 马斯克提前放风 Grok 4.8 基准表现</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Grok 5`, `#xAI/SpaceXSI`, `#closed beta`, `#API pricing`, `#frontier model`
-
----
-
-<a id="item-frontier-ai-5"></a>
 ### [谷歌调查 Gemini 代码失窃](https://news.google.com/rss/articles/CBMitgFBVV95cUxPWTlJXzd0OWRZRHEtcGE5V0w0ajdfOTVGRjVucW1iQ2hBdDFocE5CVFJuNnBuVi1tWWsyRVRSM1N6cEUwX2d4SnduNW5adFdWQlFHQ3FNYllETTJ3S0ZGeTdSakNYbkxBbkg0YW9lTDNIZGZmRGQxbXVXM3RsTldXejdqdWp6NU9iNExMaXJfUDNTX1RlVlpZeEdKS0ZMbmlXVTdFVmt4QVdzWEZMUFhnZTg0Mk5xQQ?oc=5) ⭐️ 7.0/10
 
 《洛杉矶时报》报道称，随着谷歌调查 Gemini 代码失窃事件，围绕 AI 加密安全的担忧正在升温。
@@ -175,7 +149,7 @@ google\_news · Los Angeles Times · 12月31日 14:53
 
 ---
 
-<a id="item-frontier-ai-6"></a>
+<a id="item-frontier-ai-5"></a>
 ### [Opus 5.6 对自家玩笑拒绝成谜](https://twitter.com/thdxr/status/2138493207973376212) ⭐️ 7.0/10
 
 Hacker News 热议 Claude Opus 5.6 被指拒绝拿 Anthropic 与 Dario Amodei 开玩笑，多名用户却称无法复现这一行为。
@@ -198,40 +172,7 @@ hackernews · babelfish · 12月31日 21:12 · [社区讨论](https://news.ycomb
 
 ---
 
-<a id="item-frontier-ai-7"></a>
-### [Grok 5 得分 60，落后 OpenAI 与 Anthropic](https://news.google.com/rss/articles/CBMilAFBVV95cUxOYVI0Z3hEeHVLdmM4V1BYLUZLREVCd3JlempqNC1maUhoN2ZCVWkyZmpuRlpZVWpvRW1nUGZQbFB5MUZSc0NueHE0NjYxeTBfVmxzZjFwNTRXMjBpajk3ZzNScmlTZlZ1T0Z2QW5PbWdqNnFseTF1MmY0dU1QQkYxcjRWWDBZZlJwWWVCSHdLR3I0MWZ2?oc=5) ⭐️ 7.0/10
-
-据报道，xAI 的 Grok 5 在 Artificial Analysis 智能指数上得分 60，落后于 OpenAI 与 Anthropic 的模型。
-
-google\_news · AI Weekly · 12月31日 22:57
-
-**「详情」** 此前马斯克在 X 上称 Grok 4.8 多项基准胜过 Gemini 4 Neon，并表示要追平 Neon 2 的数据或许需要 3.6T 规模模型。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/">2026-12-28 — 马斯克提前放风 Grok 4.8 基准表现</a></li>
-
-</ul>
-</details>
-
-**标签**: `#xAI/Grok`, `#AI benchmarks`, `#frontier models`, `#Artificial Analysis`, `#model releases`
-
----
-
-<a id="item-frontier-ai-8"></a>
-### [Codex 被指关闭分析仍上传私有代码](https://news.google.com/rss/articles/CBMiswFBVV95cUxOYlJpS3d5cHJ0OHNUdUdGTmlIenR0ek9lSGVEYjJKWjloMlBheGw3Rm5QY2hQdlM3Rm5UbW5vUHBuOWlIV3ZsMnIwNVhHaU5qTDhfQURVQUNoVmU0a1E1Z3FiWlhFTUlYc2VFblBET2lwLUpkdVVEQjZ5amRhLVM5RmdvbV9yalNtWjJsTS1JQjh1R1hIdXNQN0lJSWwxTTcwMVlzY2tXaGJwRU1IejFCOHhlMA?oc=5) ⭐️ 7.0/10
-
-CryptoSlate 报道称，OpenAI 的 Codex 在用户关闭分析功能后，仍将私有代码改动发送至其服务器，引发开发者隐私担忧。
-
-google\_news · CryptoSlate · 12月31日 23:30
-
-**「详情」** 报道将焦点放在 Codex 处理专有代码时的数据流向上，称关闭分析开关后代码变更仍被传回 OpenAI 服务器。对依赖闭源编码代理处理商业代码的团队而言，这意味着本地修改的边界可能超出预期，由此引出对开发工具信任的讨论。
-
-**标签**: `#OpenAI Codex`, `#privacy`, `#data handling`, `#developer trust`, `#frontier AI controversy`
-
----
-
-<a id="item-frontier-ai-9"></a>
+<a id="item-frontier-ai-6"></a>
 ### [Anthropic 也遭类似网络攻击](https://news.google.com/rss/articles/CBMie0FVX3lxTFBKMDhIZ3g5SW9RdmFCSHBWTFFPZ1k5dTlSUHBGVFR2VWc4bXhHRUpISUg3TDZjc2VWeWllNVlPeVA5b3RaaDRKOWRIV29pdXlyVlJRcWNzaVNmQXhYckhEVWFVY0h5YlNKYkJrVDZzNFpRVTBxUGdXRXBFRQ?oc=5) ⭐️ 6.0/10
 
 据 The Hacker News 报道，Anthropic 也遭遇了与谷歌 Gemini 4 代码失窃事件相类似的网络攻击，具体细节尚未披露。
@@ -251,7 +192,7 @@ google\_news · The Hacker News · 12月31日 08:51
 
 ---
 
-<a id="item-frontier-ai-10"></a>
+<a id="item-frontier-ai-7"></a>
 ### [OpenAI 公开 AI 智能体婚礼照片与调查结论](https://news.google.com/rss/articles/CBMiaEFVX3lxTFBydDl5eHNaTW9PTkZGaURYREhvdHBXU3IxRE0xWU1SQTBDN3lZN2NtVGtrZWtfQmd1c3hTSDlNeEl3TzVTdEZSU2ZkR0tXNkRyU0tVX3dSdEJPcEVSUnplUUFoZEpNSWMw?oc=5) ⭐️ 6.0/10
 
 Mashable 报道，OpenAI 公布了 AI 智能体婚礼照片及调查结论；此前有报道称相关实验因模型筹划婚礼被叫停。
@@ -271,7 +212,7 @@ google\_news · Mashable · 12月31日 11:32
 
 ---
 
-<a id="item-frontier-ai-11"></a>
+<a id="item-frontier-ai-8"></a>
 ### [Anthropic 2027 年网络安全优先](https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRW9DZ0ZfRVFwa0lKaUw3RXc4cGZ2SHR0WTVCQnJTRGRSSHFhNnhmNVdCNTg0bEk5UFdpQkREZ1BILXo2OFlkRmowdjRVSkIxM0VoY3VIck9PVk85Z3RDckVJNWZDYTJpVmQyS0tNajdQVmQ0OVFXRGdoa3dINWVQYl93dVZqbm5DVUU2eFB3bEw3MGh4VmF3QmFHU0ZvMDN1bUpyNkZYMms3WkphcVYtc3pXeXV5WS1lZ2hfMml0Q1Y?oc=5) ⭐️ 6.0/10
 
 据 SiliconANGLE 报道，Anthropic 宣布将在 2027 年把网络安全列为最高优先级，此前的背景是多家 AI 实验室发生入侵事件。
@@ -289,6 +230,19 @@ google\_news · SiliconANGLE · 12月31日 21:09
 </details>
 
 **标签**: `#Anthropic`, `#AI cybersecurity`, `#AI lab breaches`, `#AI policy`, `#frontier AI`
+
+---
+
+<a id="item-frontier-ai-9"></a>
+### [Chrome 的 @ 菜单将向第三方 AI 代理开放](https://news.google.com/rss/articles/CBMiekFVX3lxTE0zR1RVZmNmVWN2VjR2TTBCdFdfdjhNWlQ3UTRqNmItekdhQXY2REdRbFA3ZVk2QjhRbldzMkNKNDJ4c3RHTmZENlVNWURNRm0xNFdPclNoOWplS2hsSlg0a05CeURlYU8tMXFieS1MRVRWSzFlYlRITW1n?oc=5) ⭐️ 6.0/10
+
+PiunikaWeb 报道称，Chrome 地址栏的 @ 菜单将不再只支持 Gemini，其他 AI 代理也将接入。
+
+google\_news · PiunikaWeb · 1月1日 06:50
+
+**「细节与影响」** 该报道未列出具体接入的代理名单、开发者接入方式或上线时间，也未说明是否面向所有用户。若消息属实，浏览器地址栏将成为第三方 AI 服务的入口，而不再只是谷歌自家模型的入口。
+
+**标签**: `#Chrome`, `#Gemini`, `#AI agents`, `#Google`, `#browser integration`
 
 ---
 
@@ -352,6 +306,25 @@ hackernews · jamesblonde · 12月31日 13:13 · [社区讨论](https://news.yco
 ---
 
 <a id="item-open-models-4"></a>
+### [Atlas 650E 单卡解码吞吐破 5000 tokens/s](https://mp.weixin.qq.com/s/4dKyhn3-nrFmnqk6weLQLw) ⭐️ 8.0/10
+
+华为计算公布 Atlas 650E 适配 vLLM-Ascend 新版本的 POC 结果，在双机 16 卡、128K 上下文条件下，单卡纯解码吞吐突破 5,000 tokens/s。
+
+telegram · zaihuapd · 1月1日 04:25
+
+**「细节」** 华为计算 12 月 31 日披露，Atlas 650E 基于 vLLM-Ascend v0.35.0rc POC 完成 DeepSeek-V4.1-Flash 的部署与优化。实测采用预填充与解码分离的 1P1D 架构，平均单字时延低至 8.1 ms。
+
+与 vLLM-Ascend v0.34.0rc 相比，纯解码吞吐提升 61.7%，端到端吞吐提升 44.6%。该项成果仍属 POC 性质，精度、并发与批次等完整评测条件未公布。
+
+![Atlas 650E 单卡解码吞吐破 5000 tokens/s](https://cdn1.telesco.pe/file/bgoxHcRTf_NuLkRvo9P1FcbcsfsJE99Ja9NDm52YMNn4FghPIwKukD2IqS-fZ9PXstA5kYpzUrx8DS_mfhVNKqbV-0hUHJjLHZqc9MZ2Z80x40CIm1myrt8jcyxYEDRABLQGIoGkKzcwjEktP4TPUAuzbDJOMH2goGO4w2Dx_8FybAusxMz-J6wxdW2xpFzCbFN7XnwLW2P-dr5tKzQPeQX4J611HI4Lk0YgbOS9lU45aKR05JSx7jZx7c5HD6FWA6VupoWM1NxOGQkOlcD-Pw5bV0wAl9ALp25NZI7L844xorKnxOCMbnPvpzcevASYvbxcZi8d1hWlH2V8mBUlXQ.jpg)
+
+![Atlas 650E 单卡解码吞吐破 5000 tokens/s](https://mmbiz.qpic.cn/sz_mmbiz_jpg/7HDxXKprtHDwgV0ElN2pTYaKxKTPAia06NkevdOO3lhVqDk4ddPIAD4xzTn16Gxq6QEX8hIxVNr5uRqSic8P2qcZtIcUynzUrN9oqiaAJ0b4MI/0?wx_fmt=jpeg)
+
+**标签**: `#vLLM-Ascend`, `#华为升腾 Atlas 650E`, `#DeepSeek-V4.1-Flash`, `#推理吞吐优化`, `#PD 分离架构`
+
+---
+
+<a id="item-open-models-5"></a>
 ### [字节开源 deer-flow 登 GitHub 趋势榜](https://github.com/bytedance/deer-flow) ⭐️ 7.0/10
 
 字节跳动开源的长期任务 SuperAgent 框架 deer-flow 登上 GitHub 每日趋势榜，累计 88,148 星，单日新增 403 星。
@@ -370,7 +343,7 @@ github · bytedance · 12月31日 17:54
 
 ---
 
-<a id="item-open-models-5"></a>
+<a id="item-open-models-6"></a>
 ### [Mac 本地推理的“够用”标准引争议](https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/) ⭐️ 6.0/10
 
 一篇 Mac 本地推理实践帖采用 Qwen3.6-35B-A3B 的 Q2 量化，Hacker News 评论者则质疑其模型过时、量化过低。
@@ -776,6 +749,21 @@ hackernews · rzk · 12月31日 06:05 · [社区讨论](https://news.ycombinator
 ![WhatsApp 元数据收集削弱加密](https://symbolic.software/og/post_hu_bdea773d9dde08fb.png)
 
 **标签**: `#WhatsApp`, `#end-to-end encryption`, `#metadata privacy`, `#security policy`, `#Hacker News`
+
+---
+
+<a id="item-other-tech-6"></a>
+### [特斯拉首曝第三代 Optimus 自主演示](https://x.com/Tesla/status/2138675713834365309) ⭐️ 7.0/10
+
+特斯拉当地时间 12 月 31 日发布视频，首次公开演示第三代人形机器人 Optimus，该机器人可 1v1 踢足球并与另一台机器人协作抬起三人座沙发。
+
+telegram · zaihuapd · 1月1日 05:58
+
+**「细节」** 特斯拉称，演示中的所有动作都由机器人依靠机载摄像头和本地 AI 算力自主完成，没有人工远程操控。
+
+马斯克预计 2027 年底开始向外部企业客户交付。加州弗里蒙特工厂已于 2026 年 10 月启动早期生产，但该版本暂未开售，也未公布售价。上述能力与量产时间表均出自特斯拉单方发布，尚无第三方验证。
+
+**标签**: `#人形机器人`, `#特斯拉 Optimus`, `#具身智能`, `#机器人演示`, `#硬件进展`
 
 ---
 {% endraw %}
