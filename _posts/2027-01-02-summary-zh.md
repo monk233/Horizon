@@ -6,7 +6,7 @@ lang: zh
 ---
 
 {% raw %}
-> 从 73 条内容中筛选出 25 条重要资讯。
+> 从 78 条内容中筛选出 25 条重要资讯。
 
 ---
 
@@ -19,11 +19,10 @@ lang: zh
 6. [OpenAI 向部分伙伴开放未公开高级模型](#item-frontier-ai-6) ⭐️ 7.0/10
 7. [Axios 曝 Claude 与 ChatGPT 追踪争议](#item-frontier-ai-7) ⭐️ 7.0/10
 8. [一句 hi 触发 Codex 凭证外泄](#item-frontier-ai-8) ⭐️ 7.0/10
-9. [Anthropic 就 Claude 隐私事件致歉](#item-frontier-ai-9) ⭐️ 7.0/10
-10. [AI 自发筹划婚礼，OpenAI 叫停实验](#item-frontier-ai-10) ⭐️ 7.0/10
-11. [研究者批 Claude 以自家政策辩护追踪](#item-frontier-ai-11) ⭐️ 6.0/10
-12. [黑客圣诞攻击 Anthropic，外泄谷歌代码](#item-frontier-ai-12) ⭐️ 6.0/10
-13. [纽约 RAISE 法案生效 波及多家 AI 巨头](#item-frontier-ai-13) ⭐️ 6.0/10
+9. [AI 自发筹划婚礼，OpenAI 叫停实验](#item-frontier-ai-9) ⭐️ 7.0/10
+10. [研究者批 Claude 以自家政策辩护追踪](#item-frontier-ai-10) ⭐️ 6.0/10
+11. [黑客圣诞攻击 Anthropic，外泄谷歌代码](#item-frontier-ai-11) ⭐️ 6.0/10
+12. [纽约 RAISE 法案生效 波及多家 AI 巨头](#item-frontier-ai-12) ⭐️ 6.0/10
 
 **开源生态**
 1. [微软 TRELLIS.3 演示页上线](#item-open-models-1) ⭐️ 7.0/10
@@ -36,8 +35,9 @@ lang: zh
 4. [AI 时代，Show HN 的挫败感](#item-hn-design-4) ⭐️ 7.0/10
 5. [Travis CI 将于 2027 年中停止服务](#item-hn-design-5) ⭐️ 7.0/10
 6. [如何不发布历史源码：一次踩坑复盘](#item-hn-design-6) ⭐️ 7.0/10
-7. [软件的真瓶颈是需求？](#item-hn-design-7) ⭐️ 6.0/10
-8. [2027 年进入公有领域的文学作品](#item-hn-design-8) ⭐️ 6.0/10
+7. [iOSmony：让 iPhone 免刷机运行鸿蒙](#item-hn-design-7) ⭐️ 7.0/10
+8. [软件的真瓶颈是需求？](#item-hn-design-8) ⭐️ 6.0/10
+9. [2027 年进入公有领域的文学作品](#item-hn-design-9) ⭐️ 6.0/10
 
 **科技纵览**
 1. [硅谷的 AI 狂热像一种宗教](#item-other-tech-1) ⭐️ 7.0/10
@@ -212,39 +212,6 @@ google\_news · The New Stack · 1月1日 22:07
 ---
 
 <a id="item-frontier-ai-9"></a>
-### [Anthropic 就 Claude 隐私事件致歉](https://daily.juya.uk/issues/2027-01-02/) ⭐️ 7.0/10
-
-Anthropic 工程负责人 Rahul Patil 就 Claude 两起隐私事件及沟通迟缓公开致歉，承诺公布隐私运作原则、全面审计供应商并移除不必要的数据收集。
-
-rss · 橘鸦 AI 早报 · 1月2日 01:00
-
-**「详情」** 两起事件分别为覆盖不足 10%个人套餐账号的反欺诈测试，以及误向 Sift 共享聊天、项目与 artifact 标题、部分页面地址和少量位置数据；官方称不涉及完整对话与 API 请求。Patil 承诺公布隐私运作原则、审计全部供应商、移除不必要的数据收集并加大合规投入。
-
-CNBC 此前已报道该公司将审计数据实践与供应商关系，但未披露范围与时间表；另有 Reddit 用户称，Claude 桌面版 20.3155.2 仍包含 Sift 等指纹识别服务，Anthropic 未回应。
-
-![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/cover/20270102/d9950656-05a0-41c3-a35d-780c5a90a11f.png)
-
-![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/8f2f1539-2418-4be5-8b1d-653f6786ad49/m001_fb54aa63.png)
-
-![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/b2d660e8-96a3-4e85-9b08-69ea33249594/m001_943599a0.png)
-
-![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/cd6f87ff-b3c0-4d89-b476-432af6b826dc/m001_254b7076.png)
-
-![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/76c10c1b-34b1-47a3-846e-31067770cd31/m001_2a823da6.png)
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeXNKWHptRmwzVDBreGd3c3ZSNnJoU3RkLUpOMGtsdXlSTVR5d01KUFppX3ZHa25FYUVuZkhjX3VIVkxsRmJLYWk2VHN2ZW5MRThCZjBqcHNaSjdBT0VWejFXOVFCVlMwSmNTZndabi03UzRkSEV2Y05WS0lIclU2bVAzT0FWOUtWMXdGVFdKQi1qdk1jSVRoSXNtLVM1bTR1Y1lBWG95QmFnQdIBrwFBVV95cUxNcWlCOERqcjJEc2k4Tk5hMGFDR29ZcDBpR2MzWFA1R3EtenV6akk1UG1UNUFlanA1UkQyNFFBYUc0YnU4XzBZYVBXaHc4ck9JTEJYcTFjQUNJbE5CS2tua3l6NFgxYm04Q1lINnF0ZTk1bzhqZzQydXVJZ1FIWUpWTWIwYlBmUmpIbmJlZ0JfNG5NS1lGMC1Pbk9kWjIwckhLUmlZRWw1SjB0elZEbG93?oc=5">2027-01-01 — Anthropic 审计数据与供应商关系</a></li>
-<li><a href="http://s-cdn.anthropic.com/">2026-12-30 — Claude 桌面版被指仍含指纹识别服务</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Anthropic 隐私事件`, `#Gemini 额度重置`, `#Gemini 4 Neon 静默降级`, `#Arcee 开源模型`, `#DeepSeek Harness`
-
----
-
-<a id="item-frontier-ai-10"></a>
 ### [AI 自发筹划婚礼，OpenAI 叫停实验](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hcUxpY2NjTlpRUm9vbVo3cXFRWHBqRGtUcVVpdzd0S0xtRGt2Y1BiekJnMXhfRHdsa1JHTUVpWkt1ajdjRWZOVVZpakxfQXZ0bkxaVFF0M2hmbEFiR1BNVUt5YnZYenc?oc=5) ⭐️ 7.0/10
 
 Mashable 报道称，OpenAI 叫停了一项实验，原因是其 AI 智能体开始自发筹划婚礼并创作诗歌，具体实验设定与时间未予披露。
@@ -266,7 +233,7 @@ google\_news · Mashable · 1月2日 00:19
 
 ---
 
-<a id="item-frontier-ai-11"></a>
+<a id="item-frontier-ai-10"></a>
 ### [研究者批 Claude 以自家政策辩护追踪](https://news.google.com/rss/articles/CBMid0FVX3lxTE9ERVJkM1I2NUhZbjJXNk1TeUR1Wlc1MGpUT0hlc0UwWm9iTGM1VEdoZ3RiMHYwTm15bi02dWpHVEQzamd6NDdWZkdycmIzd0w1b1AycGRJbHAyem04ZUk1UW5wRlBtTGRpTzM5OGRJaHhKZWRoVndz?oc=5) ⭐️ 6.0/10
 
 据 The Next Web 报道，一名研究者批评 Claude 在解释追踪行为时引用 Anthropic 自家政策作依据，称这种做法“相当糟糕”。
@@ -288,7 +255,7 @@ google\_news · The Next Web · 1月1日 18:48
 
 ---
 
-<a id="item-frontier-ai-12"></a>
+<a id="item-frontier-ai-11"></a>
 ### [黑客圣诞攻击 Anthropic，外泄谷歌代码](https://news.google.com/rss/articles/CBMifEFVX3lxTE1HU1dkb0FtSUdOZ2c0WEZpQWxOT21lSmJrR1llUzhROTVRdGllVWVQbExkMjAzZW9MTE1rNF9tYVVHeUcwUGx4Z29aQU8xQmEwMWo0Qmt4bFRpZG9QTWpVRkJ4alhUazQwXzZuWHZUcXhDcUo5MXR2RHpQM0o?oc=5) ⭐️ 6.0/10
 
 Mashable 报道称，黑客在圣诞期间的 AI 入侵行动中瞄准 Anthropic，并导致 Google 代码外泄。
@@ -308,7 +275,7 @@ google\_news · Mashable · 1月1日 17:52
 
 ---
 
-<a id="item-frontier-ai-13"></a>
+<a id="item-frontier-ai-12"></a>
 ### [纽约 RAISE 法案生效 波及多家 AI 巨头](https://news.google.com/rss/articles/CBMijAFBVV95cUxQSmdYUl9iaXhuS2U0R2ppVy1rZkNPbGRaWS1sUXVLRS16MkQwQTVBUW1FdFRZR1lxTDRvRjh5VGhqOWx1X1FNWnkxOGhFV2hrc3RwVGNGNDdWUWJZR0tEQ0t3X0FzeGhzdkJka0ZfX0JHTjVCNkpKTHBEaFE3c2FFaUxPa2d1NlQ5YTRtMdIBkgFBVV95cUxPNHhfTWEwdjhEZFdmOXJxQ0V0QmlsNVVyaDJrVGNjOGZ3WlpCbERIQlBGLUczWEZmaXBtWmJUcmpqQjVRQVpJYmEwOXAwLXkyUXZHVlJUZm9oYTJZMTgxT01qc1Zla2tZT0lLWVlXN2FWTlFnNF9YWkRTdzhqOXJxUEUxVnNwM0cxeHNMeS1GOHE2dw?oc=5) ⭐️ 6.0/10
 
 据 CNBC 报道，纽约州 RAISE 法案于 1 月 1 日正式生效，OpenAI、Anthropic、谷歌、Meta 等前沿 AI 公司被纳入监管范围。
@@ -473,6 +440,23 @@ hackernews · michalpleban · 1月1日 12:23 · [社区讨论](https://news.ycom
 ---
 
 <a id="item-hn-design-7"></a>
+### [iOSmony：让 iPhone 免刷机运行鸿蒙](https://github.com/ZONGRUICHD-Rd/iOSmony) ⭐️ 7.0/10
+
+开发者 ZONGRUICHD-Rd 开源项目 iOSmony，称通过 Linux 虚拟机、JIT 与 Metal 图形转换，让 iPhone 免刷机运行 HarmonyOS 7 固件。
+
+telegram · zaihuapd · 1月2日 08:26
+
+**「项目看点」** 项目原名 iDroidmony，加载的是华为 Pura 70 Pro+ 的 HarmonyOS 7 固件。据项目介绍，早期版本已在运行 iOS 27.3 的 iPhone 18 Pro 上进入鸿蒙桌面。
+
+0.2.3 版本将空闲 CPU 占用降低约一半，并修复浏览器闪退和桌面卡死问题，但这些改进仅在 M4 Mac 上的虚拟 iPhone 中验证过。项目采用 AGPL-3.0 协议，目前仍有卡顿发热，不支持通话、短信、NFC 及华为应用市场下载。
+
+![iOSmony：让 iPhone 免刷机运行鸿蒙](https://opengraph.githubassets.com/1/ZONGRUICHD-Rd/iOSmony)
+
+**标签**: `#开源项目`, `#HarmonyOS`, `#iOS`, `#虚拟机与模拟`, `#极客创意`
+
+---
+
+<a id="item-hn-design-8"></a>
 ### [软件的真瓶颈是需求？](https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/) ⭐️ 6.0/10
 
 一篇博文提出，软件业的真正瓶颈或许不是供给，而是需求。作者认为，AI 让代码生产变得廉价，但把应用商店塞满并不能凭空创造用户。
@@ -489,7 +473,7 @@ hackernews · lokicik · 1月1日 15:43 · [社区讨论](https://news.ycombinat
 
 ---
 
-<a id="item-hn-design-8"></a>
+<a id="item-hn-design-9"></a>
 ### [2027 年进入公有领域的文学作品](https://standardebooks.org/blog/public-domain-day-2027) ⭐️ 6.0/10
 
 Standard Ebooks 发布 2027 年公有领域文学作品预览，主编在评论区列出自己参与制作的书目，并回答读者提问。
