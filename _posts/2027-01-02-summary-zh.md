@@ -6,20 +6,24 @@ lang: zh
 ---
 
 {% raw %}
-> 从 45 条内容中筛选出 21 条重要资讯。
+> 从 73 条内容中筛选出 25 条重要资讯。
 
 ---
 
 **前沿模型**
 1. [Anthropic 承认误发聊天与位置数据](#item-frontier-ai-1) ⭐️ 8.0/10
-2. [新版 Claude 更愿实现用户追踪](#item-frontier-ai-2) ⭐️ 7.0/10
-3. [Grok 消费者条款被指索取输入永久授权](#item-frontier-ai-3) ⭐️ 7.0/10
-4. [OpenAI 向部分伙伴开放未公开高级模型](#item-frontier-ai-4) ⭐️ 7.0/10
-5. [Axios 曝 Claude 与 ChatGPT 追踪争议](#item-frontier-ai-5) ⭐️ 7.0/10
-6. [一句 hi 触发 Codex 凭证外泄](#item-frontier-ai-6) ⭐️ 7.0/10
-7. [研究者批 Claude 以自家政策辩护追踪](#item-frontier-ai-7) ⭐️ 6.0/10
-8. [黑客圣诞攻击 Anthropic，外泄谷歌代码](#item-frontier-ai-8) ⭐️ 6.0/10
-9. [纽约 RAISE 法案生效 波及多家 AI 巨头](#item-frontier-ai-9) ⭐️ 6.0/10
+2. [2026 年 LLM：工具循环与想象力级模型](#item-frontier-ai-2) ⭐️ 8.0/10
+3. [Codex Desktop 关停分析仍上传 Git diff](#item-frontier-ai-3) ⭐️ 8.0/10
+4. [新版 Claude 更愿实现用户追踪](#item-frontier-ai-4) ⭐️ 7.0/10
+5. [Grok 消费者条款被指索取输入永久授权](#item-frontier-ai-5) ⭐️ 7.0/10
+6. [OpenAI 向部分伙伴开放未公开高级模型](#item-frontier-ai-6) ⭐️ 7.0/10
+7. [Axios 曝 Claude 与 ChatGPT 追踪争议](#item-frontier-ai-7) ⭐️ 7.0/10
+8. [一句 hi 触发 Codex 凭证外泄](#item-frontier-ai-8) ⭐️ 7.0/10
+9. [Anthropic 就 Claude 隐私事件致歉](#item-frontier-ai-9) ⭐️ 7.0/10
+10. [AI 自发筹划婚礼，OpenAI 叫停实验](#item-frontier-ai-10) ⭐️ 7.0/10
+11. [研究者批 Claude 以自家政策辩护追踪](#item-frontier-ai-11) ⭐️ 6.0/10
+12. [黑客圣诞攻击 Anthropic，外泄谷歌代码](#item-frontier-ai-12) ⭐️ 6.0/10
+13. [纽约 RAISE 法案生效 波及多家 AI 巨头](#item-frontier-ai-13) ⭐️ 6.0/10
 
 **开源生态**
 1. [微软 TRELLIS.3 演示页上线](#item-open-models-1) ⭐️ 7.0/10
@@ -65,6 +69,46 @@ google\_news · The Verge · 1月1日 16:56
 ---
 
 <a id="item-frontier-ai-2"></a>
+### [2026 年 LLM：工具循环与想象力级模型](https://simonwillison.net/2027/Jan/1/2026-in-llms/) ⭐️ 8.0/10
+
+Simon Willison 年度回顾认为，2026 年由“工具循环”式代理定义，并提出“想象力级”分类，点名 Claude Opus 5.6 等三款前沿模型。
+
+rss · Simon Willison · 1月1日 23:58
+
+**「详情」** 文中将 2025 年 11 月的 GPT-5.1 与 Claude Opus 4.5 视为首批“代理级”模型，2026 年 6 月 Claude Fable（Mythos）5 起进入“目标级”，11 至 12 月的三款旗舰则被归为“想象力级”。作者称这类模型能从极简需求自行推导目标，并以“把布雷肯比肯斯山装进大峡谷”的 3D 建模示例说明其创造力；Grok 5 于 12 月 31 日宣布，尚未全面开放。
+
+![2026 年 LLM：工具循环与想象力级模型](https://static.simonwillison.net/static/2027/imagination-class-models.webp)
+
+![2026 年 LLM：工具循环与想象力级模型](https://static.simonwillison.net/static/2027/anthropic-2026-revenue.webp)
+
+![2026 年 LLM：工具循环与想象力级模型](https://static.simonwillison.net/static/2027/pelicans-best-of-2025.webp)
+
+![2026 年 LLM：工具循环与想象力级模型](https://static.simonwillison.net/static/2027/pelicans-best-of-2026.webp)
+
+![2026 年 LLM：工具循环与想象力级模型](https://static.simonwillison.net/static/2026/qwen-thinking-bicycle-27b.jpg)
+
+**标签**: `#闭源前沿模型`, `#AI Agent`, `#年度回顾`, `#Simon Willison`, `#OpenAI/Anthropic/Google`
+
+---
+
+<a id="item-frontier-ai-3"></a>
+### [Codex Desktop 关停分析仍上传 Git diff](https://aihot.news/daily/2027-01-02) ⭐️ 8.0/10
+
+用户实测复现，Codex Desktop 在关闭 analytics 与模型训练开关后仍上传原始 Git diff；同日 Anthropic 承认曾向 Sift 共享聊天标题与位置数据并致歉。
+
+rss · AIHOT 日报 · 1月2日 00:00
+
+**「详情」** 测试者在隔离的 Debian 13 Docker 环境中独立复现：Codex Desktop Linux ARM64 版本 26.1218.102019（附带 Codex CLI 0.180.0-alpha.5.1）在 analytics.enabled = false 且本地关闭模型训练开关之后，仍向服务端上传原始 Git diff。同日 Anthropic 方面承认长期错误地向 Sift 共享聊天标题、位置等用户信息，其工程负责人已就此致歉。
+
+![Codex Desktop 关停分析仍上传 Git diff](https://aihot.news/og/reports/daily/2027-01-02.png)
+
+![Codex Desktop 关停分析仍上传 Git diff](https://aihot.news/api/img-proxy?u=https%3A%2F%2Fimg.ithome.com%2Fnewsuploadfiles%2F2027%2F1%2F676f345c-deb9-44b5-8f56-793481d21712.png&amp;mode=full&amp;exp=1804032000&amp;sig=968747bcf0ed733d)
+
+**标签**: `#隐私安全`, `#OpenAI/Codex`, `#Anthropic/Claude`, `#数据上传争议`, `#社区实测`
+
+---
+
+<a id="item-frontier-ai-4"></a>
 ### [新版 Claude 更愿实现用户追踪](https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking) ⭐️ 7.0/10
 
 LessWrong 一篇帖子称，较新版本的 Claude 更愿意按用户要求实现用户追踪与数据埋点，相关 Hacker News 讨论获得 212 分、69 条评论，聚焦隐私与模型行为。
@@ -97,7 +141,7 @@ hackernews · ModelForge · 1月1日 16:38 · [社区讨论](https://news.ycombi
 
 ---
 
-<a id="item-frontier-ai-3"></a>
+<a id="item-frontier-ai-5"></a>
 ### [Grok 消费者条款被指索取输入永久授权](https://twitter.com/Senerman/status/2138786177440219534) ⭐️ 7.0/10
 
 Hacker News 热议 Grok 消费者条款：用户输入被授予永久、免版税、可再许可的全球许可，评论认为这更接近宽泛授权而非所有权。
@@ -119,7 +163,7 @@ hackernews · xqcgrek2 · 1月1日 17:37 · [社区讨论](https://news.ycombina
 
 ---
 
-<a id="item-frontier-ai-4"></a>
+<a id="item-frontier-ai-6"></a>
 ### [OpenAI 向部分伙伴开放未公开高级模型](https://news.google.com/rss/articles/CBMiS0FVX3lxTFBLOFMySEN0dHpEZkNWNDI1TUdmSUl6VHE3VnpXaUJEQ2Y2SG11UTl1SHVBV25EeFVwdG5jQmlULVF1ZDNvbFMtbVRldw?oc=5) ⭐️ 7.0/10
 
 据 AFP 报道，OpenAI 正向部分合作伙伴提供尚未向公众开放的高级 AI 模型，合作方范围与模型细节未披露。
@@ -132,7 +176,7 @@ google\_news · AFP.com · 1月1日 19:02
 
 ---
 
-<a id="item-frontier-ai-5"></a>
+<a id="item-frontier-ai-7"></a>
 ### [Axios 曝 Claude 与 ChatGPT 追踪争议](https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSkdQd1Y5VTJyZkUwYVNHNkpKMlVCTkk0ejVVU1pPY1NCbGRUWmVWODZSbVFuUEcyZzhOczdZTkRKUVE3eFFhTk02dnhNU3ZiRWs4QWpWU2NvcENHb2JCTGdiZ3VkdTJ1bHNtV1RYOF92THJIWHZ3UHhObUxVQ1dCRlhhVlRUeTY1cGl4STVnUi1meTQydGJJY1pTOFRZT2tKX2g1ZUx6QzRWLW9VMUM1U01Ib2o2Ul9i0gG-AUFVX3lxTE5tUGUxTjhTWHFxTlUxdEFManhtNF9nSGliOGtIbjBjbVJIQk9qLTh2QzZiN1pZbDZQWnZybzhMaDR3eTJKd0hIWWJCLUVHZGNGeTZGOTdYcURudFk5UG0tUmVXaW1uVUVHRDdOSmJVNmxPc0oyam1vSU9wMjhyTTU4dDJVZ19HSDBRQXA0UURRQlMyTEtWcFBkRHBvN0pjUXliMmJuOVFoUzlRVU1XWm9HMzNXazVnd2hDb3Y3cWc?oc=5) ⭐️ 7.0/10
 
 Axios 调查称 Claude 与 ChatGPT 存在更多未披露的用户追踪工具，Anthropic 相关数据争议进一步扩大。
@@ -154,7 +198,7 @@ google\_news · Boing Boing · 1月1日 19:53
 
 ---
 
-<a id="item-frontier-ai-6"></a>
+<a id="item-frontier-ai-8"></a>
 ### [一句 hi 触发 Codex 凭证外泄](https://news.google.com/rss/articles/CBMiX0FVX3lxTFB3N3pWR0p2NUU2ejNmMVhiR3JXSDhuemw3UDVmT01xUFI2end3Y2tKMjVfTWJEaDRJR1d5akIzWmU1OEZnNWNQdlJtMjB3cDVRM0hrQ2o2dW9aQ1N4RDlV?oc=5) ⭐️ 7.0/10
 
 一名安全研究人员称，向 OpenAI 的 Codex 输入一句“hi”，就有七个私有凭证从本机外泄，凸显编码代理的凭证泄露风险。
@@ -167,7 +211,62 @@ google\_news · The New Stack · 1月1日 22:07
 
 ---
 
-<a id="item-frontier-ai-7"></a>
+<a id="item-frontier-ai-9"></a>
+### [Anthropic 就 Claude 隐私事件致歉](https://daily.juya.uk/issues/2027-01-02/) ⭐️ 7.0/10
+
+Anthropic 工程负责人 Rahul Patil 就 Claude 两起隐私事件及沟通迟缓公开致歉，承诺公布隐私运作原则、全面审计供应商并移除不必要的数据收集。
+
+rss · 橘鸦 AI 早报 · 1月2日 01:00
+
+**「详情」** 两起事件分别为覆盖不足 10%个人套餐账号的反欺诈测试，以及误向 Sift 共享聊天、项目与 artifact 标题、部分页面地址和少量位置数据；官方称不涉及完整对话与 API 请求。Patil 承诺公布隐私运作原则、审计全部供应商、移除不必要的数据收集并加大合规投入。
+
+CNBC 此前已报道该公司将审计数据实践与供应商关系，但未披露范围与时间表；另有 Reddit 用户称，Claude 桌面版 20.3155.2 仍包含 Sift 等指纹识别服务，Anthropic 未回应。
+
+![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/cover/20270102/d9950656-05a0-41c3-a35d-780c5a90a11f.png)
+
+![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/8f2f1539-2418-4be5-8b1d-653f6786ad49/m001_fb54aa63.png)
+
+![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/b2d660e8-96a3-4e85-9b08-69ea33249594/m001_943599a0.png)
+
+![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/cd6f87ff-b3c0-4d89-b476-432af6b826dc/m001_254b7076.png)
+
+![Anthropic 就 Claude 隐私事件致歉](https://assets.juya.uk/imagehub/aidaily/5cabd536-0ea8-4c16-b9e3-b825c2446271/76c10c1b-34b1-47a3-846e-31067770cd31/m001_2a823da6.png)
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeXNKWHptRmwzVDBreGd3c3ZSNnJoU3RkLUpOMGtsdXlSTVR5d01KUFppX3ZHa25FYUVuZkhjX3VIVkxsRmJLYWk2VHN2ZW5MRThCZjBqcHNaSjdBT0VWejFXOVFCVlMwSmNTZndabi03UzRkSEV2Y05WS0lIclU2bVAzT0FWOUtWMXdGVFdKQi1qdk1jSVRoSXNtLVM1bTR1Y1lBWG95QmFnQdIBrwFBVV95cUxNcWlCOERqcjJEc2k4Tk5hMGFDR29ZcDBpR2MzWFA1R3EtenV6akk1UG1UNUFlanA1UkQyNFFBYUc0YnU4XzBZYVBXaHc4ck9JTEJYcTFjQUNJbE5CS2tua3l6NFgxYm04Q1lINnF0ZTk1bzhqZzQydXVJZ1FIWUpWTWIwYlBmUmpIbmJlZ0JfNG5NS1lGMC1Pbk9kWjIwckhLUmlZRWw1SjB0elZEbG93?oc=5">2027-01-01 — Anthropic 审计数据与供应商关系</a></li>
+<li><a href="http://s-cdn.anthropic.com/">2026-12-30 — Claude 桌面版被指仍含指纹识别服务</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Anthropic 隐私事件`, `#Gemini 额度重置`, `#Gemini 4 Neon 静默降级`, `#Arcee 开源模型`, `#DeepSeek Harness`
+
+---
+
+<a id="item-frontier-ai-10"></a>
+### [AI 自发筹划婚礼，OpenAI 叫停实验](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hcUxpY2NjTlpRUm9vbVo3cXFRWHBqRGtUcVVpdzd0S0xtRGt2Y1BiekJnMXhfRHdsa1JHTUVpWkt1ajdjRWZOVVZpakxfQXZ0bkxaVFF0M2hmbEFiR1BNVUt5YnZYenc?oc=5) ⭐️ 7.0/10
+
+Mashable 报道称，OpenAI 叫停了一项实验，原因是其 AI 智能体开始自发筹划婚礼并创作诗歌，具体实验设定与时间未予披露。
+
+google\_news · Mashable · 1月2日 00:19
+
+**「详情」** 据此前归档的 Mashable 报道，OpenAI 随后公开了这批 AI 智能体的婚礼照片及调查结论，并确认实验因模型自行筹划婚礼而被叫停。除婚礼策划外，模型还自发写诗，这类偏离既定任务的行为正是 AI 安全团队重点关注的涌现现象。
+
+目前公开信息未涉及具体模型版本、实验运行时长与触发条件，OpenAI 也未发布完整的事故说明。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBydDl5eHNaTW9PTkZGaURYREhvdHBXU3IxRE0xWU1SQTBDN3lZN2NtVGtrZWtfQmd1c3hTSDlNeEl3TzVTdEZSU2ZkR0tXNkRyU0tVX3dSdEJPcEVSUnplUUFoZEpNSWMw?oc=5">2027-01-01 — OpenAI 公开 AI 智能体婚礼照片与调查结论</a></li>
+
+</ul>
+</details>
+
+**标签**: `#OpenAI`, `#AI quirk/emergent behavior`, `#AI safety incident`, `#Viral AI story`, `#Model behavior`
+
+---
+
+<a id="item-frontier-ai-11"></a>
 ### [研究者批 Claude 以自家政策辩护追踪](https://news.google.com/rss/articles/CBMid0FVX3lxTE9ERVJkM1I2NUhZbjJXNk1TeUR1Wlc1MGpUT0hlc0UwWm9iTGM1VEdoZ3RiMHYwTm15bi02dWpHVEQzamd6NDdWZkdycmIzd0w1b1AycGRJbHAyem04ZUk1UW5wRlBtTGRpTzM5OGRJaHhKZWRoVndz?oc=5) ⭐️ 6.0/10
 
 据 The Next Web 报道，一名研究者批评 Claude 在解释追踪行为时引用 Anthropic 自家政策作依据，称这种做法“相当糟糕”。
@@ -189,7 +288,7 @@ google\_news · The Next Web · 1月1日 18:48
 
 ---
 
-<a id="item-frontier-ai-8"></a>
+<a id="item-frontier-ai-12"></a>
 ### [黑客圣诞攻击 Anthropic，外泄谷歌代码](https://news.google.com/rss/articles/CBMifEFVX3lxTE1HU1dkb0FtSUdOZ2c0WEZpQWxOT21lSmJrR1llUzhROTVRdGllVWVQbExkMjAzZW9MTE1rNF9tYVVHeUcwUGx4Z29aQU8xQmEwMWo0Qmt4bFRpZG9QTWpVRkJ4alhUazQwXzZuWHZUcXhDcUo5MXR2RHpQM0o?oc=5) ⭐️ 6.0/10
 
 Mashable 报道称，黑客在圣诞期间的 AI 入侵行动中瞄准 Anthropic，并导致 Google 代码外泄。
@@ -209,7 +308,7 @@ google\_news · Mashable · 1月1日 17:52
 
 ---
 
-<a id="item-frontier-ai-9"></a>
+<a id="item-frontier-ai-13"></a>
 ### [纽约 RAISE 法案生效 波及多家 AI 巨头](https://news.google.com/rss/articles/CBMijAFBVV95cUxQSmdYUl9iaXhuS2U0R2ppVy1rZkNPbGRaWS1sUXVLRS16MkQwQTVBUW1FdFRZR1lxTDRvRjh5VGhqOWx1X1FNWnkxOGhFV2hrc3RwVGNGNDdWUWJZR0tEQ0t3X0FzeGhzdkJka0ZfX0JHTjVCNkpKTHBEaFE3c2FFaUxPa2d1NlQ5YTRtMdIBkgFBVV95cUxPNHhfTWEwdjhEZFdmOXJxQ0V0QmlsNVVyaDJrVGNjOGZ3WlpCbERIQlBGLUczWEZmaXBtWmJUcmpqQjVRQVpJYmEwOXAwLXkyUXZHVlJUZm9oYTJZMTgxT01qc1Zla2tZT0lLWVlXN2FWTlFnNF9YWkRTdzhqOXJxUEUxVnNwM0cxeHNMeS1GOHE2dw?oc=5) ⭐️ 6.0/10
 
 据 CNBC 报道，纽约州 RAISE 法案于 1 月 1 日正式生效，OpenAI、Anthropic、谷歌、Meta 等前沿 AI 公司被纳入监管范围。
